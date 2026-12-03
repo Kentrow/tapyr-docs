@@ -1,19 +1,19 @@
 # Build tool chain of docs.tapyr.eu, every version pinned. Zensical is 0.x:
 # update it on purpose (Dependabot opens the pull requests), then check the build.
-zensical==0.1.2
-zensical-ui==0.0.42
+zensical==0.1.3
+zensical-ui==0.0.43
 # Fork of mike for Zensical, not on PyPI: pinned to the commit of tag 2.2.0+zensical-0.1.0
 mike @ git+https://github.com/squidfunk/mike.git@0f62791256ebeba60d20d2f1d8fe6ec3b7d1e2b3
 click==8.5.1
 deepmerge==4.0.0
 inversion==1.0.1
 Jinja2==3.1.6
-Markdown==3.11.3
+Markdown==3.11.4
 MarkupSafe==3.0.4
 pathspec==1.1.1
 Pygments==2.21.0
-pymdown-extensions==13.1
+pymdown-extensions==13.1.2
 pyparsing==3.3.3
-PyYAML==6.0.3
+PyYAML==6.0.4
 tomli==2.5.0
 verspec==0.2.1
