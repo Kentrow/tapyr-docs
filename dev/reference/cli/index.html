@@ -3530,7 +3530,7 @@
 </tbody>
 </table>
 <h2 id="tapyr-validate">tapyr validate<a class="headerlink" href="#tapyr-validate" title="Permanent link">&para;</a></h2>
-<p>Load the configuration, validate every document against its JSON Schema, check references and semantic rules, and report every error as file:line:column. Exit code 2 when the configuration is invalid.</p>
+<p>Load the configuration, validate every document against its JSON Schema, check references and semantic rules, and report every error as file:line:column. Exit code 2 when the configuration is invalid. --output json prints the result as one JSON object instead of text.</p>
 <div class="highlight"><pre><span></span><code>tapyr validate [flags]
 </code></pre></div>
 <table>
@@ -3546,6 +3546,11 @@
 <td><code>--check-secrets</code></td>
 <td></td>
 <td>also check that every referenced secret (environment variable or file) is set and not empty</td>
+</tr>
+<tr>
+<td><code>--output string</code></td>
+<td><code>text</code></td>
+<td>output format: text or json</td>
 </tr>
 <tr>
 <td><code>--provider-path string</code></td>

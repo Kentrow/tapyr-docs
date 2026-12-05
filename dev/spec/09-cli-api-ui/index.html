@@ -3260,8 +3260,8 @@
 <td>0 on clean shutdown, 1 on fatal error</td>
 </tr>
 <tr>
-<td><code>tapyr validate [--check-secrets] [--provider-path DIR ...]</code></td>
-<td>Load, schema-validate, semantic-validate, compile CEL; optionally resolve secrets</td>
+<td><code>tapyr validate [--check-secrets] [--output text\|json] [--provider-path DIR ...]</code></td>
+<td>Load, schema-validate, semantic-validate, compile CEL; optionally resolve secrets; <code>--output json</code> prints one object with <code>valid</code>, <code>errors</code> (each with <code>file</code>, <code>line</code>, <code>column</code>, <code>path</code> and <code>message</code>, leaving out what is unknown), <code>warnings</code> and, when valid, <code>summary</code></td>
 <td>0 valid, 2 invalid (errors with file:line:column)</td>
 </tr>
 <tr>
