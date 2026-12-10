@@ -2428,6 +2428,8 @@
       
         
       
+        
+      
     
     
     
@@ -2904,6 +2906,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0017-request-cost/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0017 - Request cost: a fixed cost per endpoint on quota limits, added when a package needs it
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -3131,8 +3160,8 @@
 <tr>
 <td>Shodan</td>
 <td>Exposure of own IP ranges</td>
-<td>Monthly query credits</td>
-<td>Needs a request cost (credits)</td>
+<td>Monthly query credits, spent by search pages; host lookups are free</td>
+<td>A quota limited to the search endpoint by <code>appliesTo</code> counts the credits (<a href="../adr/0017-request-cost/">ADR 0017</a>)</td>
 </tr>
 <tr>
 <td>AbuseIPDB</td>
@@ -3156,8 +3185,8 @@
 <tr>
 <td>RIPE Atlas</td>
 <td>Latency, traceroutes, DNS from probes</td>
-<td>Credits per measurement, daily spending cap</td>
-<td>Needs a request cost (credits)</td>
+<td>Credits spent by scheduling measurements, daily spending cap</td>
+<td>Reading results only: scheduling a measurement is a write, which Tapyr never sends</td>
 </tr>
 <tr>
 <td>RIPEstat, PeeringDB, Cloudflare Radar</td>
@@ -3181,8 +3210,8 @@
 <tr>
 <td>AWS Cost Explorer</td>
 <td>Spend by service, account, tag</td>
-<td>Each request is billed</td>
-<td>Needs a request cost, in currency</td>
+<td>Each request is billed, at the same price</td>
+<td>A quota in requests is enough; SigV4 signing is not a declared auth</td>
 </tr>
 <tr>
 <td>Microsoft Graph, Azure Resource Graph</td>
@@ -3219,7 +3248,7 @@
 <td>GitHub</td>
 <td>Actions runs and durations, PRs, security alerts</td>
 <td>REST hourly budget; GraphQL points budget with variable cost per query (returned in the response)</td>
-<td>GraphQL needs a request cost settled from the response</td>
+<td>GraphQL needs a cost settled from the response, not supported (<a href="../adr/0017-request-cost/">ADR 0017</a>)</td>
 </tr>
 <tr>
 <td>GitLab</td>
@@ -3291,8 +3320,8 @@
 <tbody>
 <tr>
 <td>Request cost</td>
-<td>A quota counts one unit per request</td>
-<td>GitHub GraphQL (points per query, returned in the response), RIPE Atlas (credits per measurement), AWS Cost Explorer (every request is billed), Shodan (query credits)</td>
+<td>A quota counts one unit per request; <a href="../adr/0017-request-cost/">ADR 0017</a> decides a fixed cost per endpoint, added with the first package that needs it, and leaves out a cost settled from the response</td>
+<td>Quotas in units per method (YouTube Data API); a variable cost: GitHub GraphQL (points per query, returned in the response)</td>
 </tr>
 <tr>
 <td>Quota windows aligned on any duration</td>

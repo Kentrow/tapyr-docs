@@ -2273,6 +2273,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#request-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Request cost
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#429-handling" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2573,6 +2584,8 @@
   
     
     
+      
+        
       
         
       
@@ -3085,6 +3098,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0017-request-cost/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0017 - Request cost: a fixed cost per endpoint on quota limits, added when a package needs it
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -3280,6 +3320,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Header sync
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#request-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Request cost
       </span>
     </span>
   </a>
@@ -3580,6 +3631,9 @@
 <li><strong>Windows that start at the first request</strong> (ThousandEyes: one minute "from the first request in a batch") need no window option: with a reset header, every response sets the end of the window to the provider's, so the engine rolls when the provider does and its next window, opened by the next request, matches the provider's; the remaining header keeps the count exact in between. Without a reset header, the engine rolls on the clock while the window of the provider still runs, and a burst sent right after, before any response, can exceed it: declare the reset header for such providers (<code>TestFirstRequestWindows</code> covers both).</li>
 </ul>
 <p>Headers are matched case-insensitively. Missing headers are ignored silently.</p>
+<h2 id="request-cost">Request cost<a class="headerlink" href="#request-cost" title="Permanent link">&para;</a></h2>
+<p>A quota limit counts one unit per granted request, whatever the request. An API that counts something else (points per query, units per method, credits) has no cost to declare yet: <a href="../../adr/0017-request-cost/">ADR 0017</a> decides its shape, a list of <code>appliesTo</code> filters with a number of units on the quota limit, implemented with the first package that needs it.</p>
+<p>Until then, an API that counts points can be tried with <code>max</code> in points and <code>sync.remainingHeader</code> on the provider's header in points. Header sync corrects the remaining budget after every response, but the difference between the real cost and the one unit counted shows as external consumption (<code>tapyr_budget_external_usage</code>), the planner projects it as another client's to the reset, and a burst between two responses can overshoot by the cost it did not count. Endpoints of one fixed cost and free ones are declared today with a quota limited to the costly endpoints by <code>appliesTo</code>.</p>
 <h2 id="429-handling">429 handling<a class="headerlink" href="#429-handling" title="Permanent link">&para;</a></h2>
 <p>When a response matches <code>errors.rateLimited</code>:</p>
 <ul>
