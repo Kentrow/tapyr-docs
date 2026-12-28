@@ -408,6 +408,8 @@
       
         
       
+        
+      
     
     
     
@@ -1108,6 +1110,8 @@
       
         
       
+        
+      
     
     
     
@@ -1338,6 +1342,33 @@
     
   
   unifi-site-manager
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  github
 
     
   </span>
@@ -1981,6 +2012,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Redirects
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#secretspec" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SecretSpec
       </span>
     </span>
   </a>
@@ -2790,6 +2832,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -3293,6 +3339,60 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0018-engine-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0018 - Remaining engine gaps: rate limiting recognized by an expression, quota sync from expressions later, no new window
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0019-config-v1beta1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0019 - Configuration format tapyr/v1beta1: eight breaking changes, templates listed in the account, a migration that keeps the comments
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -3476,6 +3576,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Redirects
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#secretspec" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SecretSpec
       </span>
     </span>
   </a>
@@ -3815,7 +3926,7 @@
 
 <h1 id="provider">Provider<a class="headerlink" href="#provider" title="Permanent link">&para;</a></h1>
 <p>An API family: base URL, auth, pagination, error semantics and rate limits.</p>
-<p>Schema: <a href="https://github.com/Kentrow/tapyr/blob/main/schemas/v1alpha1/provider.json"><code>provider.json</code></a>. Explanations and examples: <a href="../../spec/03-configuration/#provider">configuration model</a>.</p>
+<p>Schema: <a href="https://github.com/Kentrow/tapyr/blob/main/schemas/v1beta1/provider.json"><code>provider.json</code></a>. Explanations and examples: <a href="../../spec/03-configuration/#provider">configuration model</a>.</p>
 <table>
 <thead>
 <tr>
@@ -3828,7 +3939,7 @@
 <tbody>
 <tr>
 <td><code>apiVersion</code></td>
-<td><code>tapyr/v1alpha1</code></td>
+<td><code>tapyr/v1beta1</code></td>
 <td>yes</td>
 <td>Version of the configuration format.</td>
 </tr>
@@ -3942,7 +4053,7 @@
 <td><code>baseURL</code></td>
 <td><a href="#template">Template</a></td>
 <td>yes</td>
-<td><code>baseURL</code> of the API. Template evaluated per account and target, for example {{ .params.baseURL | default "https://api.example.com/v1" }}.</td>
+<td><code>baseURL</code> of the API, with {param} placeholders resolved per account and target, for example {baseURL} or https://{region}.api.example.com/v1.</td>
 </tr>
 <tr>
 <td><code>defaults</code></td>
@@ -3972,7 +4083,7 @@
 <td><code>params</code></td>
 <td>list of <a href="#paramspec">ParamSpec</a></td>
 <td></td>
-<td>Params an Account may or must provide.</td>
+<td>Params an Account or a target may or must provide, or their defaults.</td>
 </tr>
 <tr>
 <td><code>redirects</code></td>
@@ -3982,7 +4093,7 @@
 </tr>
 <tr>
 <td><code>secrets</code></td>
-<td>list of <a href="#paramspec">ParamSpec</a></td>
+<td>list of <a href="#secretspec">SecretSpec</a></td>
 <td></td>
 <td>Secrets an Account may or must provide.</td>
 </tr>
@@ -4062,13 +4173,13 @@
 <td><code>oauth2AuthorizationCode</code></td>
 <td><a href="#oauth2authorizationcode">OAuth2AuthorizationCode</a></td>
 <td></td>
-<td><code>oauth2AuthorizationCode</code> renews tokens from a refresh token obtained once with tapyr auth login (type oauth2_authorization_code).</td>
+<td><code>oauth2AuthorizationCode</code> renews tokens from a refresh token obtained once with tapyr auth login (type oauth2AuthorizationCode).</td>
 </tr>
 <tr>
 <td><code>oauth2ClientCredentials</code></td>
 <td><a href="#oauth2clientcredentials">OAuth2ClientCredentials</a></td>
 <td></td>
-<td><code>oauth2ClientCredentials</code> obtains tokens with the OAuth 2.0 client credentials grant (type oauth2_client_credentials).</td>
+<td><code>oauth2ClientCredentials</code> obtains tokens with the OAuth 2.0 client credentials grant (type oauth2ClientCredentials).</td>
 </tr>
 <tr>
 <td><code>plugin</code></td>
@@ -4080,13 +4191,13 @@
 <td><code>sessionLogin</code></td>
 <td><a href="#sessionlogin">SessionLogin</a></td>
 <td></td>
-<td><code>sessionLogin</code> posts credentials to obtain a session token (type session_login).</td>
+<td><code>sessionLogin</code> posts credentials to obtain a session token (type sessionLogin).</td>
 </tr>
 <tr>
 <td><code>type</code></td>
 <td>string</td>
 <td>yes</td>
-<td>Type of authentication. One of <code>none</code>, <code>header</code>, <code>bearer</code>, <code>basic</code>, <code>oauth2_client_credentials</code>, <code>oauth2_authorization_code</code>, <code>session_login</code>, <code>plugin</code>.</td>
+<td>Type of authentication. One of <code>none</code>, <code>header</code>, <code>bearer</code>, <code>basic</code>, <code>oauth2ClientCredentials</code>, <code>oauth2AuthorizationCode</code>, <code>sessionLogin</code>, <code>plugin</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -4094,13 +4205,13 @@
 <li>When <code>type</code> is <code>basic</code>: <code>basic</code> is required.</li>
 <li>When <code>type</code> is <code>bearer</code>: <code>bearer</code> is required.</li>
 <li>When <code>type</code> is <code>header</code>: <code>header</code> is required.</li>
-<li>When <code>type</code> is <code>oauth2_authorization_code</code>: <code>oauth2AuthorizationCode</code> is required.</li>
-<li>When <code>type</code> is <code>oauth2_client_credentials</code>: <code>oauth2ClientCredentials</code> is required.</li>
+<li>When <code>type</code> is <code>oauth2AuthorizationCode</code>: <code>oauth2AuthorizationCode</code> is required.</li>
+<li>When <code>type</code> is <code>oauth2ClientCredentials</code>: <code>oauth2ClientCredentials</code> is required.</li>
 <li>When <code>type</code> is <code>plugin</code>: <code>plugin</code> is required.</li>
-<li>When <code>type</code> is <code>session_login</code>: <code>sessionLogin</code> is required.</li>
+<li>When <code>type</code> is <code>sessionLogin</code>: <code>sessionLogin</code> is required.</li>
 </ul>
 <h2 id="template">Template<a class="headerlink" href="#template" title="Permanent link">&para;</a></h2>
-<p>Go text/template evaluated per account and target.</p>
+<p>String with {param} placeholders, resolved per account and target.</p>
 <p>Type: string.</p>
 <h2 id="requestdefaults">RequestDefaults<a class="headerlink" href="#requestdefaults" title="Permanent link">&para;</a></h2>
 <p>RequestDefaults are applied to every request of the provider.</p>
@@ -4118,7 +4229,7 @@
 <td><code>headers</code></td>
 <td>map of string to <a href="#template">Template</a></td>
 <td></td>
-<td>Headers added to every request. Values are templates.</td>
+<td>Headers added to every request. Values take {param} placeholders.</td>
 </tr>
 <tr>
 <td><code>timeout</code></td>
@@ -4197,12 +4308,6 @@
 <td><code>initialMax</code> is the conservative quota maximum used with max: auto until the first limit header is observed. Minimum 1.</td>
 </tr>
 <tr>
-<td><code>kind</code></td>
-<td>string</td>
-<td>yes</td>
-<td>Kind of limit: rate (token bucket), concurrency or quota (window). One of <code>rate</code>, <code>concurrency</code>, <code>quota</code>.</td>
-</tr>
-<tr>
 <td><code>max</code></td>
 <td><a href="#intorauto">IntOrAuto</a></td>
 <td></td>
@@ -4239,6 +4344,12 @@
 <td>Sync reads quota state from response headers.</td>
 </tr>
 <tr>
+<td><code>type</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Type of limit: rate (token bucket), concurrency or quota (window). One of <code>rate</code>, <code>concurrency</code>, <code>quota</code>.</td>
+</tr>
+<tr>
 <td><code>window</code></td>
 <td><a href="#window">Window</a></td>
 <td></td>
@@ -4247,9 +4358,9 @@
 </tbody>
 </table>
 <ul>
-<li>When <code>kind</code> is <code>rate</code>: <code>rate</code> is required.</li>
-<li>When <code>kind</code> is <code>concurrency</code>: <code>max</code> is required.</li>
-<li>When <code>kind</code> is <code>quota</code>: <code>max</code> and <code>window</code> are required.</li>
+<li>When <code>type</code> is <code>rate</code>: <code>rate</code> is required.</li>
+<li>When <code>type</code> is <code>concurrency</code>: <code>max</code> is required.</li>
+<li>When <code>type</code> is <code>quota</code>: <code>max</code> and <code>window</code> are required.</li>
 </ul>
 <h2 id="pagination">Pagination<a class="headerlink" href="#pagination" title="Permanent link">&para;</a></h2>
 <p>Pagination configures how successive pages are requested.</p>
@@ -4279,7 +4390,7 @@
 <td><code>linkHeader</code></td>
 <td><a href="#linkheaderpagination">LinkHeaderPagination</a></td>
 <td></td>
-<td><code>linkHeader</code> pagination following RFC 8288 Link headers (type link_header).</td>
+<td><code>linkHeader</code> pagination following RFC 8288 Link headers (type linkHeader).</td>
 </tr>
 <tr>
 <td><code>maxPages</code></td>
@@ -4303,7 +4414,7 @@
 <td><code>type</code></td>
 <td>string</td>
 <td>yes</td>
-<td>Type of pagination. One of <code>none</code>, <code>offset</code>, <code>page</code>, <code>link_header</code>, <code>cursor</code>, <code>expression</code>.</td>
+<td>Type of pagination. One of <code>none</code>, <code>offset</code>, <code>page</code>, <code>linkHeader</code>, <code>cursor</code>, <code>expression</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -4314,7 +4425,7 @@
 <li>When <code>type</code> is <code>expression</code>: <code>expression</code> is required.</li>
 </ul>
 <h2 id="paramspec">ParamSpec<a class="headerlink" href="#paramspec" title="Permanent link">&para;</a></h2>
-<p>ParamSpec declares a param or a secret that accounts provide.</p>
+<p>ParamSpec declares a param that accounts provide.</p>
 <table>
 <thead>
 <tr>
@@ -4326,6 +4437,12 @@
 </thead>
 <tbody>
 <tr>
+<td><code>default</code></td>
+<td>string</td>
+<td></td>
+<td>Default is the value of a param that neither the target nor the account sets. Not allowed with required. Minimum length 1.</td>
+</tr>
+<tr>
 <td><code>description</code></td>
 <td>string</td>
 <td></td>
@@ -4335,13 +4452,13 @@
 <td><code>name</code></td>
 <td><a href="#identifier">Identifier</a></td>
 <td>yes</td>
-<td>Name of the param or secret.</td>
+<td>Name of the param.</td>
 </tr>
 <tr>
 <td><code>required</code></td>
 <td>boolean</td>
 <td></td>
-<td>Required makes the param or secret mandatory for every account (or every target of a multi-target account).</td>
+<td>Required makes the param mandatory for every account (or every target of a multi-target account).</td>
 </tr>
 </tbody>
 </table>
@@ -4362,6 +4479,38 @@
 <td>list of string</td>
 <td>yes</td>
 <td>Hosts the requests may be redirected to: a host name, or "*." and a domain for every host under it (for example "*.meraki.com"). Minimum items 1.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="secretspec">SecretSpec<a class="headerlink" href="#secretspec" title="Permanent link">&para;</a></h2>
+<p>SecretSpec declares a secret that accounts provide.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td></td>
+<td>Description is free text for humans.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><a href="#identifier">Identifier</a></td>
+<td>yes</td>
+<td>Name of the secret.</td>
+</tr>
+<tr>
+<td><code>required</code></td>
+<td>boolean</td>
+<td></td>
+<td>Required makes the secret mandatory for every account (or every target of a multi-target account).</td>
 </tr>
 </tbody>
 </table>
@@ -4477,7 +4626,7 @@
 <td><code>authorizeURL</code></td>
 <td><a href="#template">Template</a></td>
 <td>yes</td>
-<td><code>authorizeURL</code> is the authorization endpoint the person consents at. Template.</td>
+<td><code>authorizeURL</code> is the authorization endpoint the person consents at, with {param} placeholders.</td>
 </tr>
 <tr>
 <td><code>clientId</code></td>
@@ -4495,7 +4644,7 @@
 <td><code>deviceAuthorizationURL</code></td>
 <td><a href="#template">Template</a></td>
 <td></td>
-<td><code>deviceAuthorizationURL</code> enables tapyr auth login --device, the device authorization grant (RFC 8628), when the API offers it. Template.</td>
+<td><code>deviceAuthorizationURL</code> enables tapyr auth login --device, the device authorization grant (RFC 8628), when the API offers it. It takes {param} placeholders.</td>
 </tr>
 <tr>
 <td><code>pkce</code></td>
@@ -4507,7 +4656,7 @@
 <td><code>redirectURL</code></td>
 <td><a href="#template">Template</a></td>
 <td></td>
-<td><code>redirectURL</code> registered for the application; the person's browser is sent there after the consent. Template. Default <code>http://127.0.0.1:8085/callback</code>.</td>
+<td><code>redirectURL</code> registered for the application; the person's browser is sent there after the consent. It takes {param} placeholders. Default <code>http://127.0.0.1:8085/callback</code>.</td>
 </tr>
 <tr>
 <td><code>refreshBefore</code></td>
@@ -4543,7 +4692,7 @@
 <td><code>tokenURL</code></td>
 <td><a href="#template">Template</a></td>
 <td>yes</td>
-<td><code>tokenURL</code> is the token endpoint. Template.</td>
+<td><code>tokenURL</code> is the token endpoint, with {param} placeholders.</td>
 </tr>
 </tbody>
 </table>
@@ -4599,7 +4748,7 @@
 <td><code>tokenURL</code></td>
 <td><a href="#template">Template</a></td>
 <td>yes</td>
-<td><code>tokenURL</code> of the authorization server. Template.</td>
+<td><code>tokenURL</code> of the authorization server, with {param} placeholders.</td>
 </tr>
 </tbody>
 </table>
@@ -4743,6 +4892,12 @@
 <td></td>
 <td>Statuses that signal rate limiting (default 429). Minimum items 1. Each item: minimum 100, maximum 599.</td>
 </tr>
+<tr>
+<td><code>when</code></td>
+<td><a href="#expr">Expr</a></td>
+<td></td>
+<td>When recognizes a rate-limited response by its content, next to Statuses, for APIs that signal it with a status of another meaning (200, 403). A bool, from response and now; an expression that fails counts as false.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="appliesto">AppliesTo<a class="headerlink" href="#appliesto" title="Permanent link">&para;</a></h2>
@@ -4826,10 +4981,10 @@
 <td>Date the source was checked or the measurement made, YYYY-MM-DD or YYYY-MM. Pattern <code>^&#91;0-9&#93;{4}-(0&#91;1-9&#93;&#124;1&#91;0-2&#93;)(-(0&#91;1-9&#93;&#124;&#91;12&#93;&#91;0-9&#93;&#124;3&#91;01&#93;))?$</code>.</td>
 </tr>
 <tr>
-<td><code>kind</code></td>
+<td><code>type</code></td>
 <td>string</td>
 <td>yes</td>
-<td>Kind is vendor-docs (the vendor documentation, with its url), measured (against the real API, with its date) or assumed (nothing documented). One of <code>vendor-docs</code>, <code>measured</code>, <code>assumed</code>.</td>
+<td>Type is vendor-docs (the vendor documentation, with its url), measured (against the real API, with its date) or assumed (nothing documented). One of <code>vendor-docs</code>, <code>measured</code>, <code>assumed</code>.</td>
 </tr>
 <tr>
 <td><code>url</code></td>
@@ -5030,12 +5185,6 @@
 </thead>
 <tbody>
 <tr>
-<td><code>limitParam</code></td>
-<td>string</td>
-<td>yes</td>
-<td><code>limitParam</code> is the query parameter carrying the page size. Minimum length 1.</td>
-</tr>
-<tr>
 <td><code>offsetParam</code></td>
 <td>string</td>
 <td>yes</td>
@@ -5046,6 +5195,12 @@
 <td>integer</td>
 <td>yes</td>
 <td><code>pageSize</code> is the number of items per page. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>pageSizeParam</code></td>
+<td>string</td>
+<td>yes</td>
+<td><code>pageSizeParam</code> is the query parameter carrying the page size. Minimum length 1.</td>
 </tr>
 <tr>
 <td><code>start</code></td>
@@ -5092,10 +5247,10 @@
 <td><code>pageSize</code> is the number of items per page. Minimum 1.</td>
 </tr>
 <tr>
-<td><code>sizeParam</code></td>
+<td><code>pageSizeParam</code></td>
 <td>string</td>
 <td></td>
-<td><code>sizeParam</code> is the query parameter carrying the page size.</td>
+<td><code>pageSizeParam</code> is the query parameter carrying the page size.</td>
 </tr>
 <tr>
 <td><code>start</code></td>

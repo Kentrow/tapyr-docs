@@ -408,6 +408,8 @@
       
         
       
+        
+      
     
     
     
@@ -1108,6 +1110,8 @@
       
         
       
+        
+      
     
     
     
@@ -1338,6 +1342,33 @@
     
   
   unifi-site-manager
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  github
 
     
   </span>
@@ -1597,6 +1628,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         tapyr auth login
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tapyr-migrate" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        tapyr migrate
       </span>
     </span>
   </a>
@@ -2502,6 +2544,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -3005,6 +3051,60 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0018-engine-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0018 - Remaining engine gaps: rate limiting recognized by an expression, quota sync from expressions later, no new window
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0019-config-v1beta1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0019 - Configuration format tapyr/v1beta1: eight breaking changes, templates listed in the account, a migration that keeps the comments
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -3078,6 +3178,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         tapyr auth login
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tapyr-migrate" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        tapyr migrate
       </span>
     </span>
   </a>
@@ -3306,6 +3417,26 @@
 <td><code>--secret-file string</code></td>
 <td></td>
 <td>file receiving the refresh token (created with mode 0600)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="tapyr-migrate">tapyr migrate<a class="headerlink" href="#tapyr-migrate" title="Permanent link">&para;</a></h2>
+<p>Convert files of a previous version of the format to tapyr/v1beta1, configuration files and provider packages alike. Paths are files, or directories scanned recursively for *.yaml and *.yml files. The text is edited in place: comments, order and layout stay. The changes are printed as a diff and nothing is written, unless --write is given. With - the file is read from standard input and the result is written to standard output. A file that cannot be converted is left as it is and reported, and the others are still converted. Exit code 2 when there is such a file.</p>
+<div class="highlight"><pre><span></span><code>tapyr migrate &lt;path&gt;... [flags]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--write</code></td>
+<td></td>
+<td>write the converted files instead of printing the changes</td>
 </tr>
 </tbody>
 </table>

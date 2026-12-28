@@ -408,6 +408,8 @@
       
         
       
+        
+      
     
     
     
@@ -1108,6 +1110,8 @@
       
         
       
+        
+      
     
     
     
@@ -1338,6 +1342,33 @@
     
   
   unifi-site-manager
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  github
 
     
   </span>
@@ -1964,6 +1995,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#size" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Size
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2559,6 +2601,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -3062,6 +3108,60 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0018-engine-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0018 - Remaining engine gaps: rate limiting recognized by an expression, quota sync from expressions later, no new window
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0019-config-v1beta1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0019 - Configuration format tapyr/v1beta1: eight breaking changes, templates listed in the account, a migration that keeps the comments
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -3328,6 +3428,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#size" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Size
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3353,7 +3464,7 @@
 
 <h1 id="settings">Settings<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h1>
 <p>Global settings (at most one document).</p>
-<p>Schema: <a href="https://github.com/Kentrow/tapyr/blob/main/schemas/v1alpha1/settings.json"><code>settings.json</code></a>. Explanations and examples: <a href="../../spec/03-configuration/#settings">configuration model</a>.</p>
+<p>Schema: <a href="https://github.com/Kentrow/tapyr/blob/main/schemas/v1beta1/settings.json"><code>settings.json</code></a>. Explanations and examples: <a href="../../spec/03-configuration/#settings">configuration model</a>.</p>
 <table>
 <thead>
 <tr>
@@ -3366,7 +3477,7 @@
 <tbody>
 <tr>
 <td><code>apiVersion</code></td>
-<td><code>tapyr/v1alpha1</code></td>
+<td><code>tapyr/v1beta1</code></td>
 <td>yes</td>
 <td>Version of the configuration format.</td>
 </tr>
@@ -3847,10 +3958,10 @@
 <td>Enabled exposes the last raw responses (redacted) in the status API.</td>
 </tr>
 <tr>
-<td><code>maxBodyBytes</code></td>
-<td>integer</td>
+<td><code>maxBodySize</code></td>
+<td><a href="#size">Size</a></td>
 <td></td>
-<td><code>maxBodyBytes</code> truncates the raw responses kept for debugging. Default <code>1048576</code>. Minimum 1.</td>
+<td><code>maxBodySize</code> truncates the raw responses kept for debugging. Default <code>1MiB</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -3929,6 +4040,8 @@
 <ul>
 <li>Exactly one field is set.</li>
 </ul>
+<h2 id="size">Size<a class="headerlink" href="#size" title="Permanent link">&para;</a></h2>
+<p>Type: string. Pattern <code>^&#91;0-9&#93;+(B&#124;KiB&#124;MiB&#124;GiB&#124;TiB)$</code>. Examples <code>512MiB</code>, <code>2GiB</code>.</p>
 
 
 

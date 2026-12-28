@@ -408,6 +408,8 @@
       
         
       
+        
+      
     
     
     
@@ -1108,6 +1110,8 @@
       
         
       
+        
+      
     
     
     
@@ -1338,6 +1342,33 @@
     
   
   unifi-site-manager
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  github
 
     
   </span>
@@ -2458,6 +2489,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -2964,6 +2999,60 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0018-engine-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0018 - Remaining engine gaps: rate limiting recognized by an expression, quota sync from expressions later, no new window
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0019-config-v1beta1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0019 - Configuration format tapyr/v1beta1: eight breaking changes, templates listed in the account, a migration that keeps the comments
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -3170,7 +3259,7 @@
 <li><strong>Runs on the injected clock.</strong> Automated tests share a fake clock between Tapyr and the simulator and run 24 simulated hours in seconds; <code>--time-scale</code> accelerates the real clock for demos and manual tests.</li>
 </ul>
 <h2 id="simsimyaml"><code>sim/sim.yaml</code><a class="headerlink" href="#simsimyaml" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tapyr/v1alpha1</span>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tapyr/v1beta1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Simulation</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">meraki-dashboard</span>
@@ -3194,7 +3283,7 @@
 <span class="w">        </span><span class="nt">template</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fixtures/organizations.json.tmpl</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">method</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GET</span>
 <span class="w">      </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/organizations/{organizationId}/devices/availabilities</span>
-<span class="w">      </span><span class="nt">pagination</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">link_header</span><span class="w">         </span><span class="c1"># simulator paginates the generated list</span>
+<span class="w">      </span><span class="nt">pagination</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">linkHeader</span><span class="w">         </span><span class="c1"># simulator paginates the generated list</span>
 <span class="w">      </span><span class="nt">response</span><span class="p">:</span>
 <span class="w">        </span><span class="c1"># values evolving over simulated time come from template helpers,</span>
 <span class="w">        </span><span class="c1"># e.g. {{ flap $d "status" "10m" "online:0.95" "offline:0.03" "alerting:0.02" }}</span>
@@ -3206,6 +3295,7 @@
 <li>A route with <code>pagination</code> serves the items of its fixture (a JSON array) page by page. The pagination parameters are not redeclared: they come from the job templates requesting that path, or from the provider default.</li>
 <li>Fixtures are JSON templates (Go <code>text/template</code> with helpers: <code>range</code> over inventory, deterministic pseudo-random values, counters increasing with time, timestamps from the simulated clock).</li>
 <li>Static JSON fixtures (e.g. recorded) are supported directly.</li>
+<li>A request over a limit gets a 429 with <code>Retry-After</code>. An API that answers otherwise declares it with <code>spec.rateLimited</code>: <code>status</code>, <code>retryAfter: false</code> to leave the header out, and <code>body</code> (a JSON object), for example <code>rateLimited: { status: 403, retryAfter: false, body: { message: "API rate limit exceeded" } }</code>. The provider must recognize the answer (<code>errors.rateLimited.statuses</code> or <code>when</code>). Token and login endpoints always answer 429.</li>
 <li>Unknown routes return 404 like a real API.</li>
 </ul>
 <h3 id="synthetic-inventory-and-templated-fixtures">Synthetic inventory and templated fixtures<a class="headerlink" href="#synthetic-inventory-and-templated-fixtures" title="Permanent link">&para;</a></h3>
@@ -3225,18 +3315,18 @@
 </ul>
 <h2 id="scenarios">Scenarios<a class="headerlink" href="#scenarios" title="Permanent link">&para;</a></h2>
 <p><code>sim/scenarios/*.yaml</code>, selected with <code>--scenario</code>. A scenario overlays faults on top of the default behavior, on a timeline:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tapyr/v1alpha1</span>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tapyr/v1beta1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Scenario</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bad-day</span>
 <span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">steps</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">at</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0s</span>
-<span class="w">      </span><span class="nt">externalConsumption</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> limit</span><span class="p">:</span><span class="w"> </span><span class="nv">daily</span><span class="p p-Indicator">,</span><span class="nt"> ratePerHour</span><span class="p">:</span><span class="w"> </span><span class="nv">300</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w">   </span><span class="c1"># another tool eats the quota</span>
+<span class="w">      </span><span class="nt">externalConsumption</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> limit</span><span class="p">:</span><span class="w"> </span><span class="nv">daily</span><span class="p p-Indicator">,</span><span class="nt"> rate</span><span class="p">:</span><span class="w"> </span><span class="nv">300/h</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w">   </span><span class="c1"># another tool eats the quota</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">at</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2h</span>
 <span class="w">      </span><span class="nt">latency</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> p50</span><span class="p">:</span><span class="w"> </span><span class="nv">800ms</span><span class="p p-Indicator">,</span><span class="nt"> p99</span><span class="p">:</span><span class="w"> </span><span class="nv">5s</span><span class="w"> </span><span class="p p-Indicator">}</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">at</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3h</span>
-<span class="w">      </span><span class="nt">errors</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> routes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"/organizations/**"</span><span class="p p-Indicator">],</span><span class="nt"> status</span><span class="p">:</span><span class="w"> </span><span class="nv">503</span><span class="p p-Indicator">,</span><span class="nt"> ratio</span><span class="p">:</span><span class="w"> </span><span class="nv">0.3</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w">  </span><span class="c1"># globs as in appliesTo.endpoints</span>
+<span class="w">      </span><span class="nt">errors</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> routes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"/organizations/**"</span><span class="p p-Indicator">],</span><span class="nt"> status</span><span class="p">:</span><span class="w"> </span><span class="nv">503</span><span class="p p-Indicator">,</span><span class="nt"> ratio</span><span class="p">:</span><span class="w"> </span><span class="nv">30%</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w">  </span><span class="c1"># globs as in appliesTo.endpoints</span>
 <span class="w">      </span><span class="nt">for</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20m</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">at</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6h</span>
 <span class="w">      </span><span class="nt">outage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">                                               </span><span class="c1"># connections dropped</span>
@@ -3248,16 +3338,16 @@
 <p>A step applies from <code>at</code> until <code>at + for</code>, or until the end when <code>for</code> is omitted. <code>at</code> is measured from the simulator start, in simulated time. Step actions:</p>
 <ul>
 <li><code>limits</code> overrides the <code>max</code> of named quota limits, for example <code>limits: { daily: { max: 1500 } }</code>.</li>
-<li><code>externalConsumption</code> makes another client consume a quota at a steady hourly rate, spread over time: each window receives what was consumed during it, however long ago the previous request came (a minute window gets at most a minute of it).</li>
-<li><code>errors</code> gives a status to a ratio of the requests to matching routes.</li>
+<li><code>externalConsumption</code> makes another client consume a quota at a steady rate (<code>rate: 300/h</code>), spread over time: each window receives what was consumed during it, however long ago the previous request came (a minute window gets at most a minute of it).</li>
+<li><code>errors</code> gives a status to a percentage of the requests to matching routes (<code>ratio: 30%</code>).</li>
 <li><code>fixtures</code> replaces the fixture of routes during the step (<code>fixtures: { "/orgs/{orgId}/networks": "fixtures/networks-after.json" }</code>), to simulate inventory changes.</li>
 <li><code>latency: { p50: 800ms, p99: 5s }</code> delays responses following a log-normal distribution with these quantiles (seeded), in simulated time. The delay is the processing time of the server: a request is counted by the limits when it arrives, then answered after the delay, holding its concurrency slot; a refusal (429) answers at once. Counted after the delay, requests sent at the pace of a rate limit would reach it bunched together and get 429 the client could not foresee.</li>
 <li><code>outage: true</code> closes connections without a response (the client sees a network error) while the step is active; a step without <code>for</code> lasts until the end.</li>
 <li><code>tokenExpiry: true</code> invalidates, when the step starts, every token issued before it (the next request gets <code>authFailed</code>).</li>
 </ul>
 <h2 id="auth-and-pagination">Auth and pagination<a class="headerlink" href="#auth-and-pagination" title="Permanent link">&para;</a></h2>
-<p>With <code>oauth2_client_credentials</code>, the simulator serves the path of the provider's token URL (rendered without account params, so its defaults point to the simulator) and accepts the client credentials listed in <code>auth.accept.clients</code> (<code>clientId</code>, <code>clientSecret</code>, in the Authorization header or the form); with <code>session_login</code>, it serves the login path under <code>basePath</code> and accepts a JSON body carrying both values of one of the <code>auth.accept.logins</code> username and password pairs. Both issue opaque tokens valid for <code>auth.tokenLifetime</code> (default 10m, simulated time), then accepted as the provider applies them (bearer, header with format, or cookie); expired tokens get the <code>authFailed</code> status. The token endpoint answers <code>access_token</code>, <code>token_type</code> and <code>expires_in</code>; the login endpoint answers <code>{"token": ..., "expiresIn": &lt;seconds&gt;}</code>, or the <code>auth.loginResponse</code> fixture with <code>{token}</code> and <code>{expiresIn}</code> replaced, to match the shape the provider's <code>token</code> expression reads. Token and login requests are checked against the limits as auth requests.</p>
-<p>With <code>oauth2_authorization_code</code> (<a href="../../adr/0016-oauth2-authorization-code/">ADR 0016</a>), the simulator serves the paths of the authorize, token and (when declared) device authorization URLs, for the clients of <code>auth.accept.authorizationCode</code> (<code>clientId</code>; <code>clientSecret</code>, empty for a public client that sends its id in the form; <code>refreshTokens</code>, bootstrap refresh tokens it accepts, for contract tests; <code>rotate</code>; <code>redirectURLs</code>, the registered redirect URLs, by default the <code>redirectURL</code> of the provider):</p>
+<p>With <code>oauth2ClientCredentials</code>, the simulator serves the path of the provider's token URL (resolved without account params, so the defaults of its params point to the simulator) and accepts the client credentials listed in <code>auth.accept.clients</code> (<code>clientId</code>, <code>clientSecret</code>, in the Authorization header or the form); with <code>sessionLogin</code>, it serves the login path under <code>basePath</code> and accepts a JSON body carrying both values of one of the <code>auth.accept.logins</code> username and password pairs. Both issue opaque tokens valid for <code>auth.tokenLifetime</code> (default 10m, simulated time), then accepted as the provider applies them (bearer, header with format, or cookie); expired tokens get the <code>authFailed</code> status. The token endpoint answers <code>access_token</code>, <code>token_type</code> and <code>expires_in</code>; the login endpoint answers <code>{"token": ..., "expiresIn": &lt;seconds&gt;}</code>, or the <code>auth.loginResponse</code> fixture with <code>{token}</code> and <code>{expiresIn}</code> replaced, to match the shape the provider's <code>token</code> expression reads. Token and login requests are checked against the limits as auth requests.</p>
+<p>With <code>oauth2AuthorizationCode</code> (<a href="../../adr/0016-oauth2-authorization-code/">ADR 0016</a>), the simulator serves the paths of the authorize, token and (when declared) device authorization URLs, for the clients of <code>auth.accept.authorizationCode</code> (<code>clientId</code>; <code>clientSecret</code>, empty for a public client that sends its id in the form; <code>refreshTokens</code>, bootstrap refresh tokens it accepts, for contract tests; <code>rotate</code>; <code>redirectURLs</code>, the registered redirect URLs, by default the <code>redirectURL</code> of the provider):</p>
 <ul>
 <li>the authorize endpoint consents at once: it redirects to the registered URL equal to <code>redirect_uri</code> with a single-use code (valid 10 minutes, simulated time) and the <code>state</code>; an unknown client or an unregistered redirect URL gets a 400 page, never a redirect;</li>
 <li>the token endpoint authenticates the client (Authorization header or form, <code>invalid_client</code> with 401 otherwise) and serves the <code>authorization_code</code> grant (checking the client, the redirect URL and the PKCE S256 verifier when a challenge was sent), the <code>refresh_token</code> grant (with <code>rotate</code>, every refresh returns a new refresh token and spends the one it was given) and the device code grant (<code>authorization_pending</code> at the first poll, the tokens at the second); a refused grant answers 400 <code>invalid_grant</code>, an unknown one <code>unsupported_grant_type</code>;</li>
@@ -3265,7 +3355,7 @@
 </ul>
 <p>Access tokens are opaque, valid for <code>auth.tokenLifetime</code>, and accepted as the provider applies them. Token and device requests are checked against the limits as auth requests; the authorize endpoint, which a browser calls, is not.</p>
 <p>A provider whose auth is a plugin is simulated by the plugin itself: the plugin registers a simulator side that serves its token endpoints and validates its tokens, with the credentials of <code>auth.accept.plugin</code> (free-form, read by the plugin).</p>
-<p>Pagination <code>page</code> and <code>cursor</code> are served like <code>offset</code> and <code>link_header</code> (<code>expression</code> is client-side only); with <code>cursor</code>, the next cursor is an opaque value in the <code>X-Next-Cursor</code> response header (absent on the last page), read by templates with <code>default(response.headers['x-next-cursor'][0], '')</code>.</p>
+<p>Pagination <code>page</code> and <code>cursor</code> are served like <code>offset</code> and <code>linkHeader</code> (<code>expression</code> is client-side only); with <code>cursor</code>, the next cursor is an opaque value in the <code>X-Next-Cursor</code> response header (absent on the last page), read by templates with <code>default(response.headers['x-next-cursor'][0], '')</code>.</p>
 <h2 id="cli">CLI<a class="headerlink" href="#cli" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>tapyr sim --provider meraki-dashboard [--provider-path ./providers] [--scenario bad-day] [--listen :8081] [--time-scale 60] [--seed 42]
 tapyr sim --all --listen-base 127.0.0.1:8081   # one simulator per provider, at --listen-base plus its portOffset
@@ -3281,6 +3371,7 @@ tapyr sim --all --listen-base 127.0.0.1:8081   # one simulator per provider, at 
 <li>It opens the state store of the configuration read-only (with <code>TAPYR_STATE_KEY</code>), so that it can run next to <code>tapyr run</code>: the store is never written, auth plugins read their stored state and do not renew credentials whose renewal invalidates the previous ones (a rotating refresh token, which <code>tapyr run</code> would then hold spent). Such a plugin uses the stored access token until its expiry, then fails with a message instead of renewing it. Other tokens (OAuth2 client credentials, session logins) are obtained in memory and not taken from the store: their sessions belong to <code>tapyr run</code>, and a logout would end them.</li>
 <li><code>--out</code> receives one JSON file per page (<code>&lt;job&gt;/&lt;n&gt;.json</code>, anonymized), <code>index.yaml</code> (method, templated path, pseudonymized variables, status, rate-limit headers, file per page) and <code>report.txt</code>. Request credentials and response headers other than the rate-limit headers of the provider (<code>sync</code> headers and <code>Retry-After</code>) are never written.</li>
 <li>Default rules replace, by key name and by value pattern: serial numbers, MAC addresses, IMEI, IMSI, ICCID, IPv4 and IPv6 addresses, hostnames, emails, phone numbers, names (keys <code>name</code>, <code>site</code> or ending in <code>_name</code>/<code>Name</code>), identifiers (keys <code>id</code> or ending in <code>_id</code>/<code>Id</code>, with the same pseudonym in path variables, so that fixtures stay consistent), coordinates and addresses (keys containing <code>address</code>, and <code>street</code>, <code>city</code>, <code>zip</code>, <code>zipcode</code>, <code>postcode</code>, <code>postal_code</code>). Pseudonyms keep the format: MACs become locally administered, IPv4 addresses move to 192.0.2.0/24, 198.51.100.0/24 and 203.0.113.0/24, IPv6 to 2001:db8::/32, emails to example.com, serials and identifiers keep their length and character classes (every letter and digit becomes an ASCII one, so no character of the value is kept), numbers stay numbers. They come from an HMAC with a random per-recording key that is never written.</li>
+<li>Secrets are never recorded. The values of the configured secrets and of the tokens, in every form the logs redact (<a href="../07-self-observability/#implementation-notes"><code>07-self-observability.md</code></a>), are replaced by <code>[REDACTED]</code> wherever a response, a header, a variable or an error holds them, kept paths included. The secrets of the platform are recognized by their key and replaced by <code>redacted</code>: keys containing <code>password</code>, <code>passwd</code>, <code>passphrase</code>, <code>secret</code>, <code>credential</code>, <code>apikey</code>, <code>privatekey</code>, <code>sharedkey</code> or <code>cookie</code>, those ending in <code>token</code>, <code>psk</code>, <code>community</code>, <code>authorization</code> or a kind of key (<code>access_key</code>, <code>encryption_key</code>, <code>auth_key</code>, <code>wep_key</code>, <code>wpa_key</code>), and SIM codes (<code>pin</code>, <code>puk</code>). Numbers become other numbers.</li>
 <li><code>--anonymize</code> adds rules (<code>replace: [{path: "data[*].company_name", as: name}]</code>) and exceptions (<code>keep: ["data[*].model"]</code>); paths are dotted, with <code>[*]</code> for every element.</li>
 <li><code>report.txt</code> lists every replaced path with its rule and count, never an original value, for review before anything is committed. The recording is meant to be turned into static fixtures by hand (<code>file</code> routes).</li>
 </ul>

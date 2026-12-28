@@ -408,6 +408,8 @@
       
         
       
+        
+      
     
     
     
@@ -1108,6 +1110,8 @@
       
         
       
+        
+      
     
     
     
@@ -1338,6 +1342,33 @@
     
   
   unifi-site-manager
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  github
 
     
   </span>
@@ -2612,6 +2643,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -3118,6 +3153,60 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0018-engine-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0018 - Remaining engine gaps: rate limiting recognized by an expression, quota sync from expressions later, no new window
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0019-config-v1beta1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0019 - Configuration format tapyr/v1beta1: eight breaking changes, templates listed in the account, a migration that keeps the comments
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -3552,9 +3641,9 @@
 <li>The series registry tracks, per job instance, the series seen in the last successful run and the last timestamp sent per series. It drives staleness and deduplication.</li>
 </ul>
 <h3 id="outputs-internaloutput">Outputs (<code>internal/output</code>)<a class="headerlink" href="#outputs-internaloutput" title="Permanent link">&para;</a></h3>
-<p>Pluggable outputs, each with its own bounded in-memory queue and retry policy: <code>prometheus</code> (pull), <code>remote_write</code>, <code>otlp</code>. See <code>06-mapping-and-outputs.md</code>.</p>
+<p>Pluggable outputs, each with its own bounded in-memory queue and retry policy: <code>prometheus</code> (pull), <code>remoteWrite</code>, <code>otlp</code>. See <code>06-mapping-and-outputs.md</code>.</p>
 <h3 id="state-store-internalstate">State store (<code>internal/state</code>)<a class="headerlink" href="#state-store-internalstate" title="Permanent link">&para;</a></h3>
-<p>SQLite (<code>modernc.org/sqlite</code>, pure Go) behind a <code>state.Store</code> interface. Holds: quota ledger, auth tokens, inventory cache, series registry snapshots, run history (bounded). See "State" below.</p>
+<p>SQLite (<code>modernc.org/sqlite</code>, pure Go) behind a <code>state.Store</code> interface. Holds: quota ledger, auth tokens, inventory cache, series registry snapshots, run history (bounded). The files of the database are readable by their owner only (mode 0600). See "State" below.</p>
 <h3 id="self-observability-internalselfobs">Self-observability (<code>internal/selfobs</code>)<a class="headerlink" href="#self-observability-internalselfobs" title="Permanent link">&para;</a></h3>
 <p>Self-metrics registry (Prometheus <code>client_golang</code>), health checks, structured logging setup. See <code>07-self-observability.md</code>.</p>
 <h3 id="status-api-and-ui-internalapi-internalui-ui">Status API and UI (<code>internal/api</code>, <code>internal/ui</code>, <code>ui/</code>)<a class="headerlink" href="#status-api-and-ui-internalapi-internalui-ui" title="Permanent link">&para;</a></h3>

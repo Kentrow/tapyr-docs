@@ -55,6 +55,12 @@
         <loc>https://docs.tapyr.eu/dev/adr/0017-request-cost/</loc>
       </url>
       <url>
+        <loc>https://docs.tapyr.eu/dev/adr/0018-engine-gaps/</loc>
+      </url>
+      <url>
+        <loc>https://docs.tapyr.eu/dev/adr/0019-config-v1beta1/</loc>
+      </url>
+      <url>
         <loc>https://docs.tapyr.eu/dev/alerts/</loc>
       </url>
       <url>
@@ -110,6 +116,9 @@
       </url>
       <url>
         <loc>https://docs.tapyr.eu/dev/providers/example-sim/</loc>
+      </url>
+      <url>
+        <loc>https://docs.tapyr.eu/dev/providers/github/</loc>
       </url>
       <url>
         <loc>https://docs.tapyr.eu/dev/providers/juniper-mist/</loc>

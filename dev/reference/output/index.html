@@ -408,6 +408,8 @@
       
         
       
+        
+      
     
     
     
@@ -1108,6 +1110,8 @@
       
         
       
+        
+      
     
     
     
@@ -1338,6 +1342,33 @@
     
   
   unifi-site-manager
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  github
 
     
   </span>
@@ -2515,6 +2546,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -3018,6 +3053,60 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0018-engine-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0018 - Remaining engine gaps: rate limiting recognized by an expression, quota sync from expressions later, no new window
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0019-config-v1beta1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0019 - Configuration format tapyr/v1beta1: eight breaking changes, templates listed in the account, a migration that keeps the comments
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -3265,7 +3354,7 @@
 
 <h1 id="output">Output<a class="headerlink" href="#output" title="Permanent link">&para;</a></h1>
 <p>Where collected samples are sent.</p>
-<p>Schema: <a href="https://github.com/Kentrow/tapyr/blob/main/schemas/v1alpha1/output.json"><code>output.json</code></a>. Explanations and examples: <a href="../../spec/03-configuration/#output">configuration model</a>.</p>
+<p>Schema: <a href="https://github.com/Kentrow/tapyr/blob/main/schemas/v1beta1/output.json"><code>output.json</code></a>. Explanations and examples: <a href="../../spec/03-configuration/#output">configuration model</a>.</p>
 <table>
 <thead>
 <tr>
@@ -3278,7 +3367,7 @@
 <tbody>
 <tr>
 <td><code>apiVersion</code></td>
-<td><code>tapyr/v1alpha1</code></td>
+<td><code>tapyr/v1beta1</code></td>
 <td>yes</td>
 <td>Version of the configuration format.</td>
 </tr>
@@ -3380,18 +3469,18 @@
 <td><code>remoteWrite</code></td>
 <td><a href="#remotewriteoutput">RemoteWriteOutput</a></td>
 <td></td>
-<td><code>remoteWrite</code> pushes with Prometheus remote write 1.0 (type remote_write).</td>
+<td><code>remoteWrite</code> pushes with Prometheus remote write 1.0 (type remoteWrite).</td>
 </tr>
 <tr>
 <td><code>type</code></td>
 <td>string</td>
 <td>yes</td>
-<td>Type of output. One of <code>prometheus</code>, <code>remote_write</code>, <code>otlp</code>.</td>
+<td>Type of output. One of <code>prometheus</code>, <code>remoteWrite</code>, <code>otlp</code>.</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>When <code>type</code> is <code>remote_write</code>: <code>remoteWrite</code> is required.</li>
+<li>When <code>type</code> is <code>remoteWrite</code>: <code>remoteWrite</code> is required.</li>
 <li>When <code>type</code> is <code>otlp</code>: <code>otlp</code> is required.</li>
 </ul>
 <h2 id="name">Name<a class="headerlink" href="#name" title="Permanent link">&para;</a></h2>

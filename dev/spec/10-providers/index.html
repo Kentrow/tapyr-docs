@@ -408,6 +408,8 @@
       
         
       
+        
+      
     
     
     
@@ -1108,6 +1110,8 @@
       
         
       
+        
+      
     
     
     
@@ -1338,6 +1342,33 @@
     
   
   unifi-site-manager
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  github
 
     
   </span>
@@ -2385,6 +2416,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#github" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        github
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#provider-package-checklist-definition-of-done" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2412,6 +2454,10 @@
   
     
     
+      
+        
+      
+        
       
         
       
@@ -2953,6 +2999,60 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0018-engine-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0018 - Remaining engine gaps: rate limiting recognized by an expression, quota sync from expressions later, no new window
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0019-config-v1beta1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0019 - Configuration format tapyr/v1beta1: eight breaking changes, templates listed in the account, a migration that keeps the comments
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -3105,6 +3205,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#github" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        github
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#provider-package-checklist-definition-of-done" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3158,7 +3269,7 @@
 <td><code>teltonika-rutos</code></td>
 <td>Local device API, multi-target, session auth</td>
 <td>Real devices + simulator</td>
-<td>Validates multi-target accounts and <code>session_login</code></td>
+<td>Validates multi-target accounts and <code>sessionLogin</code></td>
 </tr>
 <tr>
 <td><code>meraki-dashboard</code></td>
@@ -3190,6 +3301,12 @@
 <td>Real account, read-only (November 2026) + simulator</td>
 <td>Validates cursor pagination in the body, windows published late with source timestamps, several item kinds from one response</td>
 </tr>
+<tr>
+<td><code>github</code></td>
+<td>Cloud, hourly quota per user, 403 over a limit</td>
+<td>Simulator only (docs)</td>
+<td>Validates rate limiting recognized by the content of a response, a free endpoint outside the quota</td>
+</tr>
 </tbody>
 </table>
 <hr />
@@ -3211,7 +3328,7 @@
 <p>Local REST API of Teltonika routers running RutOS. Checked in November 2026 against the <a href="https://developers.teltonika-networks.com">RutOS API documentation</a> (OpenAPI descriptions per firmware, from 7.6 to 7.26.1).</p>
 <ul>
 <li><strong>Firmware</strong>: the REST API exists from RutOS 07.06 (<a href="https://community.teltonika.lt/t/code-122-error-endpoint-not-implemented/7023">Teltonika community</a>); the package targets 07.06 and later. Base path <code>/api</code> (the latest API version; <code>/api/v1</code> pins it). The legacy ubus JSON-RPC API is not supported.</li>
-<li><strong>Auth</strong>: <code>POST /api/login</code> with <code>{"username": ..., "password": ...}</code> answers <code>{"success": true, "data": {"username": ..., "token": ..., "expires": 299}}</code>; the token is a bearer token valid 5 minutes by default (<code>api_session_timeout</code>). <code>POST /api/logout</code> closes the session: RutOS keeps expired sessions open and its memory grows when a client logs in repeatedly (<a href="https://community.teltonika.lt/t/memory-leak-in-rutm52-with-rutm-r-00-07-24-1/20400">Teltonika community</a>), so the package declares <code>logout</code>. Implemented with <code>session_login</code>, <code>perTarget: true</code>. A dedicated user in a group with read access only is recommended.</li>
+<li><strong>Auth</strong>: <code>POST /api/login</code> with <code>{"username": ..., "password": ...}</code> answers <code>{"success": true, "data": {"username": ..., "token": ..., "expires": 299}}</code>; the token is a bearer token valid 5 minutes by default (<code>api_session_timeout</code>). <code>POST /api/logout</code> closes the session: RutOS keeps expired sessions open and its memory grows when a client logs in repeatedly (<a href="https://community.teltonika.lt/t/memory-leak-in-rutm52-with-rutm-r-00-07-24-1/20400">Teltonika community</a>), so the package declares <code>logout</code>. Implemented with <code>sessionLogin</code>, <code>perTarget: true</code>. A dedicated user in a group with read access only is recommended.</li>
 <li><strong>TLS</strong>: HTTPS with a self-signed certificate is the default from 07.12 (RUTX) and 07.15 (other models); accounts use <code>tls.caFile</code> or, explicitly, <code>tls.insecureSkipVerify</code>.</li>
 <li><strong>Rate limits</strong>: none documented; devices are resource-constrained. Declared: <code>concurrency: 2</code> and <code>rate: 2/s</code> per target (assumed).</li>
 <li><strong>Envelope</strong>: <code>{"success": true, "data": ...}</code>; errors <code>{"success": false, "errors": [{"code": 120, "error": "...", "source": "...", "section": "..."}]}</code> (120 unauthorized, 121 login failed). Payloads may change between firmware versions; templates read current field names with fallbacks to the 7.6 names (<code>signal</code>, <code>oper</code>, <code>state</code>).</li>
@@ -3255,7 +3372,7 @@
 <li>per account, per day: the maximum of 5000 and the sum of 30 calls per Foundation device and 90 per Advanced device; resets at midnight GMT;</li>
 <li>response headers <code>X-RateLimit-Limit-day</code>, <code>X-RateLimit-Remaining-day</code>, <code>X-RateLimit-Limit-second</code>, <code>X-RateLimit-Remaining-second</code>; no <code>Retry-After</code> documented;</li>
 <li>token creation is limited to one per client ID every 30 minutes for the login and authorization-code APIs; the refresh API has no documented limit;</li>
-<li>declared as <code>kind: quota</code>, <code>period: day</code>, <code>resetAt: "00:00"</code>, <code>timezone: UTC</code>, <code>max: auto</code> (<code>initialMax: 5000</code>) with <code>sync</code> headers, plus <code>kind: rate</code> <code>7/s</code> per account.</li>
+<li>declared as <code>type: quota</code>, <code>period: day</code>, <code>resetAt: "00:00"</code>, <code>timezone: UTC</code>, <code>max: auto</code> (<code>initialMax: 5000</code>) with <code>sync</code> headers, plus <code>type: rate</code> <code>7/s</code> per account.</li>
 <li><strong>Pagination</strong>: <code>offset</code> / <code>limit</code>, maximum 1000 on the monitoring lists, <code>total</code> only with <code>calculate_total=true</code>.</li>
 <li><strong>Budget strategy</strong>: the daily quota is the binding constraint. List endpoints with 1000 items per page; no per-device endpoint; inventory jobs with long intervals. <code>tapyr plan</code> makes the cost visible.</li>
 <li><strong>Templates</strong> (metrics in the <a href="../../providers/aruba-central-classic/">package README</a>):</li>
@@ -3266,7 +3383,7 @@
 <li><strong>Deliverables</strong>: provider package, synthetic simulator enforcing 7/s and the daily quota with headers, <code>quota-tight</code> scenario, dashboard, contract tests. No e2e test (no access).</li>
 </ul>
 <h3 id="note-on-aruba-central-new-greenlake-based">Note on Aruba Central "new" (GreenLake-based)<a class="headerlink" href="#note-on-aruba-central-new-greenlake-based" title="Permanent link">&para;</a></h3>
-<p>The newer HPE Aruba Networking Central platform uses a different API surface and OAuth client credentials through HPE GreenLake. It will be a separate provider package (<code>aruba-central</code>), after v0.1.0. Its client-credentials auth should work with the declarative <code>oauth2_client_credentials</code> type, which is a good sign for the abstraction.</p>
+<p>The newer HPE Aruba Networking Central platform uses a different API surface and OAuth client credentials through HPE GreenLake. It will be a separate provider package (<code>aruba-central</code>), after v0.1.0. Its client-credentials auth should work with the declarative <code>oauth2ClientCredentials</code> type, which is a good sign for the abstraction.</p>
 <hr />
 <h2 id="juniper-mist">juniper-mist<a class="headerlink" href="#juniper-mist" title="Permanent link">&para;</a></h2>
 <p>Juniper Mist cloud REST API. Checked in November 2026 against the Mist documentation and the <a href="https://github.com/mistsys/mist_openapi">Mist OpenAPI description</a> (2610.1.0).</p>
@@ -3277,7 +3394,7 @@
 <li>5000 calls per hour, reset at the hourly boundary (<a href="https://www.mist.com/documentation/api-rate-limiting/">API rate limiting</a>, <a href="https://networkingdocs.hpe.com/documentation/us/en/software/mist/automation-integration/topics/concept/restful-api-overview.html">RESTful API overview</a>);</li>
 <li>counted per organization token, or for the whole user account with a user token, portal logins included;</li>
 <li><code>429</code> when exceeded; no <code>Retry-After</code> and no rate-limit headers documented; no per-second or concurrency limit documented;</li>
-<li>declared as <code>kind: quota</code>, <code>period: hour</code>, <code>timezone: UTC</code>, <code>max: 5000</code>, <code>scope: { by: [credential] }</code>.</li>
+<li>declared as <code>type: quota</code>, <code>period: hour</code>, <code>timezone: UTC</code>, <code>max: 5000</code>, <code>scope: { by: [credential] }</code>.</li>
 <li><strong>Pagination</strong>: <code>limit</code> (maximum 1000) and <code>page</code>, with the total in <code>X-Page-Total</code> (<a href="https://networkingdocs.hpe.com/documentation/us/en/software/mist/automation-integration/topics/concept/rest-api-pagination.html">pagination</a>); the package stops on a short page.</li>
 <li><strong>Budget strategy</strong>: organization-level statistics only, about 20 calls an hour for an organization of up to 1000 devices.</li>
 <li><strong>Templates</strong> (metrics in the <a href="../../providers/juniper-mist/">package README</a>):</li>
@@ -3294,7 +3411,7 @@
 <li><strong>Rate limits</strong>:</li>
 <li>240 requests a minute per organization, "one minute from the first request in a batch"; instant tests (24 a minute) and template deployments (10 a minute) have limits of their own, unused by the package;</li>
 <li><code>X-Organization-Rate-Limit-Limit</code>, <code>-Remaining</code> and <code>-Reset</code> (the epoch of the next rollover) on every response; <code>429</code> when exceeded, no <code>Retry-After</code>; the documented example shows a limit of 20;</li>
-<li>declared as <code>kind: quota</code>, <code>period: minute</code>, <code>max: auto</code> (<code>initialMax: 240</code>), <code>scope: { by: [account] }</code>, with the three <code>sync</code> headers: the reset header keeps the window on the one of the API (<code>04-budget-engine.md</code>, Header sync).</li>
+<li>declared as <code>type: quota</code>, <code>period: minute</code>, <code>max: auto</code> (<code>initialMax: 240</code>), <code>scope: { by: [account] }</code>, with the three <code>sync</code> headers: the reset header keeps the window on the one of the API (<code>04-budget-engine.md</code>, Header sync).</li>
 <li><strong>Pagination</strong>: <code>_links.next</code> in the body; without a time window, the latest round of every agent fits one page, which the package reads (and reports a next page in <code>thousandeyes_network_results_truncated</code>).</li>
 <li><strong>Budget strategy</strong>: one request per network test and run; about 10 requests a minute for 50 tests at the default 5 minutes.</li>
 <li><strong>Templates</strong> (metrics in the <a href="../../providers/cisco-thousandeyes/">package README</a>):</li>
@@ -3310,7 +3427,7 @@
 <li><strong>Base URL</strong>: <code>https://api.ui.com</code> (account param <code>baseURL</code>).</li>
 <li><strong>Rate limits</strong>:</li>
 <li>10,000 requests a minute for the v1 stable release, 100 for Early Access endpoints (unused); <code>429</code> with <code>Retry-After</code> in seconds when exceeded; no quota header (checked on a real account);</li>
-<li>the scope is not documented: declared as <code>kind: rate</code>, <code>rate: 10000/m</code>, <code>scope: { by: [credential] }</code>;</li>
+<li>the scope is not documented: declared as <code>type: rate</code>, <code>rate: 10000/m</code>, <code>scope: { by: [credential] }</code>;</li>
 <li>the connector (<code>/v1/connector/consoles/{id}/...</code>, 100 requests a minute per console, which also accepts writes) is not used.</li>
 <li><strong>Pagination</strong>: an opaque cursor, <code>pageSize</code> and <code>nextToken</code> in the query, <code>nextToken</code> in the body (absent on the last page); on <code>/v1/devices</code>, a page counts consoles, each with all its devices. No maximum page size is documented.</li>
 <li><strong>Budget strategy</strong>: account-wide lists, no <abbr title="A job whose template has forEach: it runs once per item listed by its parent, as many instances.">fan-out</abbr>: 4 requests every 5 minutes and one every 15 minutes for up to 100 consoles.</li>
@@ -3321,6 +3438,20 @@
 <li><code>unifi-isp-metrics</code> (<code>GET /v1/isp-metrics/5m?beginTimestamp=&lt;now - 1h&gt;</code>, windows published about 30 minutes late, stamped with their start);</li>
 <li><code>unifi-isp-metrics-hourly</code> (<code>GET /v1/isp-metrics/1h</code>, optional).</li>
 <li><strong>Deliverables</strong>: provider package, synthetic simulator (the lists paginate themselves with a body cursor), scenarios, dashboard, contract test. No e2e test.</li>
+</ul>
+<h2 id="github">github<a class="headerlink" href="#github" title="Permanent link">&para;</a></h2>
+<p>GitHub REST API, version <code>2026-03-10</code>. Written in December 2026 from the <a href="https://docs.github.com/en/rest">REST documentation</a>; not run against GitHub yet.</p>
+<ul>
+<li><strong>Auth</strong>: a personal access token as a bearer token, fine-grained with Metadata and Actions in read.</li>
+<li><strong>Base URL</strong>: <code>https://api.github.com</code> (account param <code>baseURL</code>).</li>
+<li><strong>Rate limits</strong> (<a href="https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api">documentation</a>):</li>
+<li>5,000 requests an hour per user, all tokens together: <code>type: quota</code>, <code>max: auto</code>, <code>scope: { by: [credential] }</code>, synced from <code>X-RateLimit-Limit</code>, <code>-Remaining</code> and <code>-Reset</code>; <code>GET /rate_limit</code> is free, so <code>appliesTo</code> lists the endpoints that count;</li>
+<li>secondary limits: 900 points a minute per endpoint (1 per GET) and 100 concurrent requests;</li>
+<li>over a limit, 403 or 429, <code>Retry-After</code> being optional. A 403 is also a missing permission: <code>errors.rateLimited.when</code> tells them apart (<a href="../../adr/0018-engine-gaps/">ADR 0018</a>).</li>
+<li><strong>Pagination</strong>: <code>Link</code> header, <code>per_page</code> up to 100.</li>
+<li><strong>Budget strategy</strong>: one request per repository and run for all its workflows (the last 100 runs of the default branch), rather than one per workflow.</li>
+<li><strong>Templates</strong> (metrics in the <a href="../../providers/github/">package README</a>): <code>github-repositories</code> (<code>GET /user/repos</code>, inventory), <code>github-workflow-runs</code> (<code>GET /repos/{owner}/{repo}/actions/runs</code>), <code>github-rate-limits</code> (<code>GET /rate_limit</code>).</li>
+<li><strong>Deliverables</strong>: provider package, synthetic simulator answering 403 over a limit, scenarios (<code>hour-burst</code>: the quota spent by another client), dashboard, contract test. No e2e test.</li>
 </ul>
 <h2 id="provider-package-checklist-definition-of-done">Provider package checklist (definition of done)<a class="headerlink" href="#provider-package-checklist-definition-of-done" title="Permanent link">&para;</a></h2>
 <ul>

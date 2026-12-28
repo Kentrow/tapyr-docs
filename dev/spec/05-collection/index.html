@@ -408,6 +408,8 @@
       
         
       
+        
+      
     
     
     
@@ -1108,6 +1110,8 @@
       
         
       
+        
+      
     
     
     
@@ -1338,6 +1342,33 @@
     
   
   unifi-site-manager
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  github
 
     
   </span>
@@ -2179,10 +2210,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#oauth2_authorization_code" class="md-nav__link">
+  <a href="#oauth2authorizationcode" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        <code>oauth2_authorization_code</code>
+        <code>oauth2AuthorizationCode</code>
       </span>
     </span>
   </a>
@@ -2190,10 +2221,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#session_login" class="md-nav__link">
+  <a href="#sessionlogin" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        <code>session_login</code>
+        <code>sessionLogin</code>
       </span>
     </span>
   </a>
@@ -2479,6 +2510,10 @@
   
     
     
+      
+        
+      
+        
       
         
       
@@ -3020,6 +3055,60 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0018-engine-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0018 - Remaining engine gaps: rate limiting recognized by an expression, quota sync from expressions later, no new window
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0019-config-v1beta1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0019 - Configuration format tapyr/v1beta1: eight breaking changes, templates listed in the account, a migration that keeps the comments
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -3101,10 +3190,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#oauth2_authorization_code" class="md-nav__link">
+  <a href="#oauth2authorizationcode" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        <code>oauth2_authorization_code</code>
+        <code>oauth2AuthorizationCode</code>
       </span>
     </span>
   </a>
@@ -3112,10 +3201,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#session_login" class="md-nav__link">
+  <a href="#sessionlogin" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        <code>session_login</code>
+        <code>sessionLogin</code>
       </span>
     </span>
   </a>
@@ -3313,26 +3402,26 @@
 <td></td>
 </tr>
 <tr>
-<td><code>oauth2_client_credentials</code></td>
+<td><code>oauth2ClientCredentials</code></td>
 <td><code>tokenURL</code>, <code>clientId</code>, <code>clientSecret</code>, <code>scopes</code>, <code>audience</code>, <code>extraParams</code>, <code>authStyle</code> (header or body)</td>
 <td>Token cached until <code>expires_in - skew</code>; persisted</td>
 </tr>
 <tr>
-<td><code>oauth2_authorization_code</code></td>
+<td><code>oauth2AuthorizationCode</code></td>
 <td>see below</td>
 <td>Refresh tokens obtained once with a consent (<a href="../../adr/0016-oauth2-authorization-code/">ADR 0016</a>)</td>
 </tr>
 <tr>
-<td><code>session_login</code></td>
+<td><code>sessionLogin</code></td>
 <td>see below</td>
 <td>Generic login flow returning a token or cookie</td>
 </tr>
 </tbody>
 </table>
-<h3 id="oauth2_authorization_code"><code>oauth2_authorization_code</code><a class="headerlink" href="#oauth2_authorization_code" title="Permanent link">&para;</a></h3>
+<h3 id="oauth2authorizationcode"><code>oauth2AuthorizationCode</code><a class="headerlink" href="#oauth2authorizationcode" title="Permanent link">&para;</a></h3>
 <p>For APIs where a person consents once in a browser and the client lives on refresh tokens afterwards (the OAuth 2.0 authorization code flow, <a href="../../adr/0016-oauth2-authorization-code/">ADR 0016</a>).</p>
 <div class="highlight"><pre><span></span><code><span class="nt">auth</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">oauth2_authorization_code</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">oauth2AuthorizationCode</span>
 <span class="w">  </span><span class="nt">oauth2AuthorizationCode</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">authorizeURL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://www.example.com/oauth/authorize</span>
 <span class="w">    </span><span class="nt">tokenURL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://www.example.com/oauth/token</span>
@@ -3348,7 +3437,7 @@
 <span class="w">    </span><span class="nt">refreshBefore</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5m</span>
 </code></pre></div>
 <ul>
-<li>The access token is sent as <code>Authorization: Bearer &lt;token&gt;</code>, or as <code>apply</code> says (the block of <code>session_login</code>).</li>
+<li>The access token is sent as <code>Authorization: Bearer &lt;token&gt;</code>, or as <code>apply</code> says (the block of <code>sessionLogin</code>).</li>
 <li>Tapyr starts from the token pair stored for the account when the SHA-256 of the <code>refreshToken</code> secret matches the one the pair descends from, and from the secret otherwise: a new bootstrap refresh token (a reload re-reads file secrets) replaces the stored pair. The pair is stored under the provider and the account only, so that a package upgrade that changes the auth block keeps it, sealed like every token (<code>TAPYR_STATE_KEY</code>).</li>
 <li>It refreshes <code>refreshBefore</code> the expiry (at most halfway through a short lifetime), one refresh at a time per account, with the <code>refresh_token</code> grant and the client authentication of <code>authStyle</code> (a client without a secret sends its id in the body). An access token without <code>expires_in</code> is used until it is rejected.</li>
 <li>When a refresh answers a refresh token, the new pair is stored <strong>before</strong> the access token is used; when the store refuses it, the pair is kept in memory and stored before its first use. A refresh that answers no refresh token keeps the previous one: rotation is detected, not declared.</li>
@@ -3356,10 +3445,10 @@
 <li>Read-only (<code>tapyr record</code>), it never refreshes, since the refresh token may rotate: it uses the stored access token until its expiry, then fails.</li>
 <li>The token belongs to the account: a target cannot override the client or refresh token secrets, and the bootstrap refresh token does not enter the <code>credential</code> scope key, so a new bootstrap does not restart the budgets scoped by credential.</li>
 </ul>
-<h3 id="session_login"><code>session_login</code><a class="headerlink" href="#session_login" title="Permanent link">&para;</a></h3>
+<h3 id="sessionlogin"><code>sessionLogin</code><a class="headerlink" href="#sessionlogin" title="Permanent link">&para;</a></h3>
 <p>For APIs that require posting credentials to obtain a session token (e.g. Teltonika RutOS).</p>
 <div class="highlight"><pre><span></span><code><span class="nt">auth</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">session_login</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sessionLogin</span>
 <span class="w">  </span><span class="nt">sessionLogin</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">request</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">method</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">POST</span>
@@ -3415,16 +3504,16 @@
 </tr>
 <tr>
 <td><code>offset</code></td>
-<td><code>offsetParam</code>, <code>limitParam</code>, <code>pageSize</code>, <code>start</code> (default 0), <code>stop</code> (CEL, optional), <code>total</code> (CEL, optional)</td>
+<td><code>offsetParam</code>, <code>pageSizeParam</code>, <code>pageSize</code>, <code>start</code> (default 0), <code>stop</code> (CEL, optional), <code>total</code> (CEL, optional)</td>
 <td><code>stop</code> true, or <code>offset &gt;= total</code>, or fewer items than <code>pageSize</code></td>
 </tr>
 <tr>
 <td><code>page</code></td>
-<td><code>pageParam</code>, <code>sizeParam</code>, <code>pageSize</code>, <code>start</code> (default 1), <code>stop</code>, <code>total</code></td>
+<td><code>pageParam</code>, <code>pageSizeParam</code>, <code>pageSize</code>, <code>start</code> (default 1), <code>stop</code>, <code>total</code></td>
 <td>same logic with page numbers</td>
 </tr>
 <tr>
-<td><code>link_header</code></td>
+<td><code>linkHeader</code></td>
 <td><code>pageSizeParam</code>, <code>pageSize</code>, <code>rel</code> (default <code>next</code>)</td>
 <td>no <code>rel=next</code> link (RFC 8288). Links are followed only when they keep the scheme, host and port of the base URL, so credentials are never sent elsewhere</td>
 </tr>
@@ -3443,9 +3532,9 @@
 <p>The mapping receives all pages: <code>responses</code> (list) and <code>response</code> (the current page when evaluating per page). <code>extract.items</code> is evaluated per page and items are concatenated.</p>
 <h2 id="discovery-fan-out">Discovery (<abbr title="A job whose template has forEach: it runs once per item listed by its parent, as many instances.">fan-out</abbr>)<a class="headerlink" href="#discovery-fan-out" title="Permanent link">&para;</a></h2>
 <ul>
-<li>A template with <code>role: inventory</code> produces <strong>inventory items</strong>: a key and a map of fields, cached in the state store with a TTL (default: 3x the job's <abbr title="The interval a job actually runs at: its desired interval, or longer when the planner stretches it to fit a quota.">effective interval</abbr>).</li>
+<li>A template with <code>extract.inventory</code> produces <strong>inventory items</strong>: a key and a map of fields, cached in the state store with a TTL (default: 3x the job's <abbr title="The interval a job actually runs at: its desired interval, or longer when the planner stretches it to fit a quota.">effective interval</abbr>).</li>
 <li>A template or inline job with <code>forEach</code> runs once per inventory item of its parent (<code>forEach.template</code> or, for inline jobs, <code>forEach.job</code>), with <code>parent.&lt;field&gt;</code> available in <code>forEach.vars</code> CEL expressions.</li>
-<li>Inventory jobs can also produce metrics (<code>role: both</code>).</li>
+<li>Inventory jobs can also produce metrics: <code>metrics</code>, <code>info</code> or <code>runMetrics</code> next to <code>inventory</code>.</li>
 <li><abbr title="A job whose template has forEach: it runs once per item listed by its parent, as many instances.">Fan-out</abbr> instances are scheduled with spread: the N child instances of a job are distributed over the interval rather than fired simultaneously. A newly discovered instance runs first within the jitter of its interval, so that the data of a discovery chain does not wait one interval per level.</li>
 <li>Inventory changes (items added or removed) trigger a <abbr title="The planner computing the plan again from what is left in each window, so that a morning of retries or another client tightens the afternoon instead of exhausting the quota.">replan</abbr> and the creation or removal of child instances. Series of removed instances become stale.</li>
 <li><code>forEach.filter</code> (CEL on <code>parent</code>) selects a subset of items (e.g. only networks with wireless product type).</li>
@@ -3455,14 +3544,14 @@
 <ul>
 <li><strong>Job instances.</strong> A job runs as one instance per target (multi-target accounts) and per inventory item of its parent (<abbr title="A job whose template has forEach: it runs once per item listed by its parent, as many instances.">fan-out</abbr>). An instance is identified by the job name, the target and its variable values: <code>devices[target=north-01,orgId=42]</code>. The identity never appears in self-metric labels.</li>
 <li><strong>Variables.</strong> The variables of a child instance are those of its parent instance, overridden by its own <code>forEach.vars</code>, so a third level can use variables of the first (<code>/orgs/{orgId}/networks/{networkId}/devices</code>). Target params, then account params, fill the variables not set by discovery.</li>
-<li><strong>Implicit parents.</strong> A <code>forEach.template</code> that no job of the same account instantiates runs as an <abbr title="The parent of a fan-out that no job of the account declares: Tapyr runs it for you, named &lt;account&gt;.&lt;template&gt; (campus.meraki-organizations), at priority low.">implicit job</abbr> named <code>&lt;account&gt;.&lt;template&gt;</code>, with the template defaults and priority <code>low</code>.</li>
+<li><strong>Implicit parents.</strong> A <code>forEach.template</code> that no job of the same account instantiates (neither a <code>Job</code> nor an entry of <code>Account.spec.templates</code>) runs as an <abbr title="The parent of a fan-out that no job of the account declares: Tapyr runs it for you, named &lt;account&gt;.&lt;template&gt; (campus.meraki-organizations), at priority low.">implicit job</abbr> named <code>&lt;account&gt;.&lt;template&gt;</code>, with the template defaults and priority <code>low</code>.</li>
 <li><strong>Inventory.</strong> A successful run of an inventory job replaces the items of its instance (key and fields, cached in the state store). Items not refreshed within the TTL are dropped. Children are recomputed after every parent run, then created or removed; removed instances have their series retired.</li>
 <li><strong>Before the first parent run</strong> (or after a restart), children start from the cached inventory; without cache, they wait for the parent.</li>
 <li><strong>Spread.</strong> The instances of a <abbr title="A job whose template has forEach: it runs once per item listed by its parent, as many instances.">fan-out</abbr> get a phase derived from a hash of their instance key (the first 8 bytes of its SHA-256, so that keys differing only by their last characters still spread), uniformly distributed over the interval. The phase of an instance is stable across restarts and does not move when other instances come or go (an even spacing in key order would shift every phase on each inventory change).</li>
 <li><strong>First run of a new instance.</strong> An instance discovered while Tapyr runs (added by a run of its parent, not loaded from the cached inventory nor kept across a reload) runs first at a random point within the jitter of its interval (<code>settings.collection.jitter</code>, 10% by default), like a configured job at start. It then joins its phase, at the first slot at least half an interval after that first run: at most one more run per new instance, and the instances discovered together stay spread. The planner projects the steady state; every run goes through the budget engine, the first ones included.</li>
 <li><strong>Multi-target accounts.</strong> Target params override account params (base URL included), target secrets override account secrets, target labels are added between account and job labels, and CEL sees <code>target.name</code>, <code>target.labels</code>, <code>target.params</code>. Circuit breakers and <code>perTarget</code> sessions are per target.</li>
 <li><strong>Token auth.</strong> Token and login requests go through the budget engine with <code>authRequest: true</code>. Tokens are kept until <code>expires_in</code> (or <code>expiresIn</code>) minus <code>refreshBefore</code> (default 30s), persisted in the state store, encrypted with AES-GCM when <code>TAPYR_STATE_KEY</code> is set (a warning is logged once otherwise).</li>
-<li><strong>Token sessions.</strong> The jobs of an account share one token: per credential and token URL for <code>oauth2_client_credentials</code>, per account (or per target with <code>perTarget</code>) for <code>session_login</code>, whose login request uses the base URL of the target that opens the session. A changed auth configuration opens a new session. Renewals are serialized: concurrent requests wait for one token request. A token is renewed <code>refreshBefore</code> (30s for OAuth2) before it expires, or halfway through its lifetime when it is shorter; without <code>expires_in</code> or <code>expiresIn</code>, it lives 1 hour unless rejected. On <code>authFailed</code>, the token is dropped (from the store too) and the request retried once with a new one.</li>
+<li><strong>Token sessions.</strong> The jobs of an account share one token: per credential and token URL for <code>oauth2ClientCredentials</code>, per account (or per target with <code>perTarget</code>) for <code>sessionLogin</code>, whose login request uses the base URL of the target that opens the session. A changed auth configuration opens a new session. Renewals are serialized: concurrent requests wait for one token request. A token is renewed <code>refreshBefore</code> (30s for OAuth2) before it expires, or halfway through its lifetime when it is shorter; without <code>expires_in</code> or <code>expiresIn</code>, it lives 1 hour unless rejected. On <code>authFailed</code>, the token is dropped (from the store too) and the request retried once with a new one.</li>
 <li><strong>Order.</strong> A request obtains its credentials before its own budget reservation, so that a token request never waits behind a reservation held by the request it serves. Token requests are reserved as <code>critical</code> auth requests and count in <code>maxConcurrentRequests</code>. Their errors name the endpoint and the status, never the response body (it may carry tokens).</li>
 <li>
 <p><strong>Stored tokens.</strong> A version byte, then the token (no <code>TAPYR_STATE_KEY</code>) or the nonce and AES-GCM ciphertext under SHA-256(<code>TAPYR_STATE_KEY</code>), authenticated with the session key. A token that cannot be opened (another key, or stored before a key was set) is ignored and replaced.</p>
@@ -3492,7 +3581,7 @@
 </thead>
 <tbody>
 <tr>
-<td>Matches <code>errors.rateLimited</code></td>
+<td>Matches <code>errors.rateLimited</code> (<code>statuses</code> or <code>when</code>), whatever its status</td>
 <td><code>rate_limited</code></td>
 <td>Penalty via budget engine, retry after penalty if within run deadline</td>
 </tr>

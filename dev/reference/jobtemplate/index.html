@@ -408,6 +408,8 @@
       
         
       
+        
+      
     
     
     
@@ -1108,6 +1110,8 @@
       
         
       
+        
+      
     
     
     
@@ -1338,6 +1342,33 @@
     
   
   unifi-site-manager
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  github
 
     
   </span>
@@ -1993,17 +2024,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#jobrole" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        JobRole
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#expr" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2581,6 +2601,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -3084,6 +3108,60 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0018-engine-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0018 - Remaining engine gaps: rate limiting recognized by an expression, quota sync from expressions later, no new window
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0019-config-v1beta1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0019 - Configuration format tapyr/v1beta1: eight breaking changes, templates listed in the account, a migration that keeps the comments
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -3252,17 +3330,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#jobrole" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        JobRole
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#expr" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3397,7 +3464,7 @@
 
 <h1 id="jobtemplate">JobTemplate<a class="headerlink" href="#jobtemplate" title="Permanent link">&para;</a></h1>
 <p>A reusable job definition shipped by a provider package.</p>
-<p>Schema: <a href="https://github.com/Kentrow/tapyr/blob/main/schemas/v1alpha1/jobtemplate.json"><code>jobtemplate.json</code></a>. Explanations and examples: <a href="../../spec/03-configuration/#jobtemplate">configuration model</a>.</p>
+<p>Schema: <a href="https://github.com/Kentrow/tapyr/blob/main/schemas/v1beta1/jobtemplate.json"><code>jobtemplate.json</code></a>. Explanations and examples: <a href="../../spec/03-configuration/#jobtemplate">configuration model</a>.</p>
 <table>
 <thead>
 <tr>
@@ -3410,7 +3477,7 @@
 <tbody>
 <tr>
 <td><code>apiVersion</code></td>
-<td><code>tapyr/v1alpha1</code></td>
+<td><code>tapyr/v1beta1</code></td>
 <td>yes</td>
 <td>Version of the configuration format.</td>
 </tr>
@@ -3520,12 +3587,6 @@
 <td>yes</td>
 <td>Request to send.</td>
 </tr>
-<tr>
-<td><code>role</code></td>
-<td><a href="#jobrole">JobRole</a></td>
-<td></td>
-<td>Role of the job: inventory items, metrics, or both.</td>
-</tr>
 </tbody>
 </table>
 <h2 id="name">Name<a class="headerlink" href="#name" title="Permanent link">&para;</a></h2>
@@ -3582,7 +3643,7 @@
 <td><code>inventory</code></td>
 <td><a href="#inventory">Inventory</a></td>
 <td></td>
-<td>Inventory items produced per item (role inventory or both).</td>
+<td>Inventory items produced per item, for the jobs that fan out over them.</td>
 </tr>
 <tr>
 <td><code>items</code></td>
@@ -3603,10 +3664,10 @@
 <td>Partial emits the samples of a run even when a later page fails.</td>
 </tr>
 <tr>
-<td><code>post</code></td>
+<td><code>runMetrics</code></td>
 <td>list of <a href="#metric">Metric</a></td>
 <td></td>
-<td>Post metrics computed once per run over all pages (responses).</td>
+<td><code>runMetrics</code> are computed once per run over all pages (responses).</td>
 </tr>
 </tbody>
 </table>
@@ -3682,7 +3743,7 @@
 <td><code>linkHeader</code></td>
 <td><a href="#linkheaderpagination">LinkHeaderPagination</a></td>
 <td></td>
-<td><code>linkHeader</code> pagination following RFC 8288 Link headers (type link_header).</td>
+<td><code>linkHeader</code> pagination following RFC 8288 Link headers (type linkHeader).</td>
 </tr>
 <tr>
 <td><code>maxPages</code></td>
@@ -3706,7 +3767,7 @@
 <td><code>type</code></td>
 <td>string</td>
 <td>yes</td>
-<td>Type of pagination. One of <code>none</code>, <code>offset</code>, <code>page</code>, <code>link_header</code>, <code>cursor</code>, <code>expression</code>.</td>
+<td>Type of pagination. One of <code>none</code>, <code>offset</code>, <code>page</code>, <code>linkHeader</code>, <code>cursor</code>, <code>expression</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -3778,8 +3839,6 @@
 </tr>
 </tbody>
 </table>
-<h2 id="jobrole">JobRole<a class="headerlink" href="#jobrole" title="Permanent link">&para;</a></h2>
-<p>Type: string. Default <code>metrics</code>. One of <code>inventory</code>, <code>metrics</code>, <code>both</code>.</p>
 <h2 id="expr">Expr<a class="headerlink" href="#expr" title="Permanent link">&para;</a></h2>
 <p>CEL expression.</p>
 <p>Type: string. Minimum length 1.</p>
@@ -3920,10 +3979,10 @@
 <td>Value is a CEL expression returning a number or a bool.</td>
 </tr>
 <tr>
-<td><code>windowField</code></td>
+<td><code>window</code></td>
 <td><a href="#expr">Expr</a></td>
 <td></td>
-<td><code>windowField</code> is a CEL expression identifying the window of a value, used by accumulate to avoid counting a window twice.</td>
+<td>Window is a CEL expression identifying the window of a value, used by accumulate to avoid counting a window twice.</td>
 </tr>
 </tbody>
 </table>
@@ -4036,12 +4095,6 @@
 </thead>
 <tbody>
 <tr>
-<td><code>limitParam</code></td>
-<td>string</td>
-<td>yes</td>
-<td><code>limitParam</code> is the query parameter carrying the page size. Minimum length 1.</td>
-</tr>
-<tr>
 <td><code>offsetParam</code></td>
 <td>string</td>
 <td>yes</td>
@@ -4052,6 +4105,12 @@
 <td>integer</td>
 <td>yes</td>
 <td><code>pageSize</code> is the number of items per page. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>pageSizeParam</code></td>
+<td>string</td>
+<td>yes</td>
+<td><code>pageSizeParam</code> is the query parameter carrying the page size. Minimum length 1.</td>
 </tr>
 <tr>
 <td><code>start</code></td>
@@ -4098,10 +4157,10 @@
 <td><code>pageSize</code> is the number of items per page. Minimum 1.</td>
 </tr>
 <tr>
-<td><code>sizeParam</code></td>
+<td><code>pageSizeParam</code></td>
 <td>string</td>
 <td></td>
-<td><code>sizeParam</code> is the query parameter carrying the page size.</td>
+<td><code>pageSizeParam</code> is the query parameter carrying the page size.</td>
 </tr>
 <tr>
 <td><code>start</code></td>

@@ -410,6 +410,8 @@
       
         
       
+        
+      
     
     
     
@@ -1293,6 +1295,8 @@
       
         
       
+        
+      
     
     
     
@@ -1523,6 +1527,33 @@
     
   
   unifi-site-manager
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  github
 
     
   </span>
@@ -2475,6 +2506,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -2978,6 +3013,60 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0018-engine-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0018 - Remaining engine gaps: rate limiting recognized by an expression, quota sync from expressions later, no new window
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0019-config-v1beta1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0019 - Configuration format tapyr/v1beta1: eight breaking changes, templates listed in the account, a migration that keeps the comments
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -3198,7 +3287,7 @@
 <p>Tapyr polls the APIs of vendor platforms and turns their answers into metrics. What makes it different from a script with a loop is that it treats the API quota as a budget: the limits of every API are declared once, every request is accounted against them, and the polling slows down on purpose before a quota runs out. This page explains the pieces and how they fit; the <a href="../spec/01-vision-and-scope/">specification</a> has the full detail, and the <a href="../glossary/">glossary</a> defines every term in a few lines.</p>
 <h2 id="configuration-documents">Configuration documents<a class="headerlink" href="#configuration-documents" title="Permanent link">&para;</a></h2>
 <p>A configuration is a set of YAML documents, in one file or many, in a directory or several. Every document has the same envelope:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tapyr/v1alpha1</span>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tapyr/v1beta1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Account</span><span class="w">          </span><span class="c1"># the kind of the document</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">campus</span><span class="w">         </span><span class="c1"># unique per kind</span>
@@ -3226,12 +3315,12 @@
 <tr>
 <td><code>Account</code></td>
 <td>you</td>
-<td>An instance of a provider, with its credentials, parameters, targets and labels</td>
+<td>An instance of a provider, with its credentials, parameters, targets and labels, and the templates to collect</td>
 </tr>
 <tr>
 <td><code>Job</code></td>
-<td>you</td>
-<td>What to collect for an account, from a template (or inline), at which interval and priority</td>
+<td>you, optionally</td>
+<td>A template of an account with another interval, priority or output than the default, or a request of your own</td>
 </tr>
 <tr>
 <td><code>Output</code></td>
@@ -3245,7 +3334,7 @@
 </tr>
 </tbody>
 </table>
-<p>You write the last four. <code>tapyr validate</code> checks every document against its JSON Schema and reports every error with its file, line and column. The <a href="../reference/">configuration reference</a> lists every field.</p>
+<p>You write the last four; an account and an output are enough to start. <code>tapyr validate</code> checks every document against its JSON Schema and reports every error with its file, line and column. The <a href="../reference/">configuration reference</a> lists every field.</p>
 <h2 id="provider-packages">Provider packages<a class="headerlink" href="#provider-packages" title="Permanent link">&para;</a></h2>
 <p>A provider package describes one vendor API: the <code>Provider</code> document, its <code>JobTemplate</code>s, a simulator with fault scenarios, a contract test, a Grafana dashboard and a README. Packages are YAML and CEL, never Go code (authentication flows that cannot be declared are the exception, as Go auth plugins). The <a href="../providers/#built-in-packages">built-in packages</a> are compiled into the binary; <code>tapyr provider list</code> shows them, and <code>settings.providerPaths</code> adds packages of your own.</p>
 <p>The same definition drives the collector and the simulator: <code>tapyr sim</code> serves an API that behaves like the real one, with its authentication, pagination and limits, so you can try a configuration and its quota consumption without an account.</p>
@@ -3257,20 +3346,24 @@
 <span class="w">    </span><span class="nt">apiKey</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> env</span><span class="p">:</span><span class="w"> </span><span class="nv">TAPYR_MERAKI_API_KEY</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w">    </span><span class="c1"># or { file: /run/secrets/meraki }</span>
 <span class="w">  </span><span class="nt">labels</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">tenant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">campus</span><span class="w">                           </span><span class="c1"># added to every sample of the account</span>
+<span class="w">  </span><span class="nt">templates</span><span class="p">:</span><span class="w">                                 </span><span class="c1"># what to collect</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">meraki-device-availabilities</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">meraki-appliance-uplink-statuses</span>
 </code></pre></div>
 <p>Some APIs live on each device rather than in a cloud, like the local API of Teltonika routers. A <strong>multi-target</strong> account lists the devices as <code>targets</code>; every job of the account then runs once per target, and each target can override the params, secrets and labels of the account.</p>
-<p>When other tools share the same credentials, <code>budget.share</code> limits Tapyr to a part of every quota (<code>share: 0.5</code> leaves half for the others).</p>
+<p>When other tools share the same credentials, <code>budget.share</code> limits Tapyr to a part of every quota (<code>share: 50%</code> leaves half for the others).</p>
 <h2 id="jobs">Jobs<a class="headerlink" href="#jobs" title="Permanent link">&para;</a></h2>
-<p>A <code>Job</code> collects one thing for one account, usually by naming a template of the provider package:</p>
+<p>A <strong>job</strong> collects one thing for one account. Each entry of the <code>templates</code> of an account is a job, named <code>&lt;account&gt;.&lt;template&gt;</code>, with the interval and the priority of the template, sent to every output.</p>
+<p>To set something else, write a <code>Job</code> for the same account and template: it replaces the entry.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">account</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">campus</span>
 <span class="w">  </span><span class="nt">template</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">meraki-device-availabilities</span>
 <span class="w">  </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5m</span><span class="w">           </span><span class="c1"># the desired interval, defaults to the template's</span>
 <span class="w">  </span><span class="nt">priority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">high</span><span class="w">         </span><span class="c1"># critical, high, normal (default) or low</span>
 </code></pre></div>
-<p>The <strong>interval</strong> is a wish: the planner may <abbr title="The factor by which the planner lengthens the interval of a job to fit a quota: x2 runs it half as often.">stretch</abbr> it to fit the quotas (see below). The <strong>priority</strong> decides who slows down first. A job sends its samples to every output, or to the subset in <code>outputs</code>; <code>labels</code> are added to its samples, and win over target and account labels.</p>
+<p>The <strong>interval</strong> is a wish: the planner may <abbr title="The factor by which the planner lengthens the interval of a job to fit a quota: x2 runs it half as often.">stretch</abbr> it to fit the quotas (see below). The <strong>priority</strong> decides who slows down first. <code>outputs</code> restricts the job to some of the outputs; <code>labels</code> are added to its samples, and win over target and account labels.</p>
 <h3 id="discovery">Discovery<a class="headerlink" href="#discovery" title="Permanent link">&para;</a></h3>
-<p>Many APIs are hierarchical: organizations contain networks, networks contain devices, and the URL of a request needs the identifier of its parent. An <strong>inventory</strong> template (<code>role: inventory</code>, or <code>both</code> when it also produces metrics) lists items; a template with <code>forEach</code> runs <strong>once per item</strong> of its parent, with the variables of the item in its request:</p>
+<p>Many APIs are hierarchical: organizations contain networks, networks contain devices, and the URL of a request needs the identifier of its parent. An <strong>inventory</strong> template (<code>extract.inventory</code>) lists items, and can produce metrics too; a template with <code>forEach</code> runs <strong>once per item</strong> of its parent, with the variables of the item in its request:</p>
 <div class="highlight"><pre><span></span><code>organizations (inventory) -&gt; networks (inventory, one instance per organization) -&gt; devices (one instance per network)
 </code></pre></div>
 <p>These per-item runs are <strong>instances</strong> of the job. You only declare the job you want: parents that no job of the account instantiates run implicitly, named <code>&lt;account&gt;.&lt;template&gt;</code>, at priority <code>low</code>. The inventory is cached in the state store, so a restart does not wait for discovery; the instances of a <abbr title="A job whose template has forEach: it runs once per item listed by its parent, as many instances.">fan-out</abbr> are spread over their interval instead of firing together (a newly discovered one runs first within the jitter, then at its point of the interval), and <code>forEach.maxInstances</code> (default 10000) protects against a runaway discovery.</p>
@@ -3354,7 +3447,7 @@
 <li>A <strong>failed</strong> run changes nothing: the series stay until <code>staleAfter</code> (3 times the <abbr title="The interval a job actually runs at: its desired interval, or longer when the planner stretches it to fit a quota.">effective interval</abbr> by default), then go stale.</li>
 <li>A sample whose source timestamp was already sent is dropped, since APIs often return overlapping windows.</li>
 </ul>
-<p>Three output types deliver the samples: <code>prometheus</code> (served on <code>/metrics</code> for a scrape), <code>remote_write</code> (Prometheus, VictoriaMetrics, Mimir, Thanos) and <code>otlp</code> (an OpenTelemetry Collector or any OTLP backend). Each push output has its own bounded queue: a slow backend never blocks the collection or the other outputs. <a href="../outputs/">Outputs</a> has the details.</p>
+<p>Three output types deliver the samples: <code>prometheus</code> (served on <code>/metrics</code> for a scrape), <code>remoteWrite</code> (Prometheus, VictoriaMetrics, Mimir, Thanos) and <code>otlp</code> (an OpenTelemetry Collector or any OTLP backend). Each push output has its own bounded queue: a slow backend never blocks the collection or the other outputs. <a href="../outputs/">Outputs</a> has the details.</p>
 <h2 id="self-observability">Self-observability<a class="headerlink" href="#self-observability" title="Permanent link">&para;</a></h2>
 <p>Tapyr exposes its own metrics on <code>/metrics/self</code>: requests by status, retries and waits, the quotas used, left and projected, the effective intervals, the freshness of every job, circuits and outputs. They never carry identifiers such as serials or organization IDs. The other ways to see what it does:</p>
 <ul>

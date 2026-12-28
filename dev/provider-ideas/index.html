@@ -410,6 +410,8 @@
       
         
       
+        
+      
     
     
     
@@ -1110,6 +1112,8 @@
       
         
       
+        
+      
     
     
     
@@ -1343,6 +1347,33 @@
     
   
   unifi-site-manager
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  github
 
     
   </span>
@@ -2430,6 +2461,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -2933,6 +2968,60 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0018-engine-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0018 - Remaining engine gaps: rate limiting recognized by an expression, quota sync from expressions later, no new window
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0019-config-v1beta1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0019 - Configuration format tapyr/v1beta1: eight breaking changes, templates listed in the account, a migration that keeps the comments
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -3155,7 +3244,7 @@
 <td>VirusTotal</td>
 <td>Reputation of own IPs/domains</td>
 <td>Three simultaneous quotas: per minute, per day (reset 00:00 UTC), per month (reset 00:00 UTC on the 1st); v2 signals exhaustion with 204, v3 with 429</td>
-<td>Multi-window quotas exist; v2 needs rate limiting signaled by a 204</td>
+<td>Fits as it is; v2 declares <code>statuses: [204, 429]</code></td>
 </tr>
 <tr>
 <td>Shodan</td>
@@ -3245,8 +3334,8 @@
 </thead>
 <tbody>
 <tr>
-<td>GitHub</td>
-<td>Actions runs and durations, PRs, security alerts</td>
+<td>GitHub (more than the <a href="../providers/github/"><code>github</code></a> package)</td>
+<td>Pull requests, security alerts, self-hosted runners</td>
 <td>REST hourly budget; GraphQL points budget with variable cost per query (returned in the response)</td>
 <td>GraphQL needs a cost settled from the response, not supported (<a href="../adr/0017-request-cost/">ADR 0017</a>)</td>
 </tr>
@@ -3308,7 +3397,7 @@
 </tbody>
 </table>
 <h2 id="engine-gaps">Engine gaps<a class="headerlink" href="#engine-gaps" title="Permanent link">&para;</a></h2>
-<p>Most of the APIs above fit the configuration model as it is: rate, concurrency, calendar and rolling quota windows, scopes, header sync and <code>Retry-After</code> (<a href="../spec/04-budget-engine/"><code>04-budget-engine.md</code></a>). Four mechanisms are missing. Each one is a generic, configurable feature, designed in its own issue before any package needs it:</p>
+<p>Most of the APIs above fit the configuration model as it is: rate, concurrency, calendar and rolling quota windows, scopes, header sync and <code>Retry-After</code> (<a href="../spec/04-budget-engine/"><code>04-budget-engine.md</code></a>). Two mechanisms are missing. Their shape is decided, and each one is added with the first package that needs it:</p>
 <table>
 <thead>
 <tr>
@@ -3324,23 +3413,18 @@
 <td>Quotas in units per method (YouTube Data API); a variable cost: GitHub GraphQL (points per query, returned in the response)</td>
 </tr>
 <tr>
-<td>Quota windows aligned on any duration</td>
-<td>A fixed window is a calendar period (minute, hour, day, week, month)</td>
-<td>Strava (15 minutes, reset at :00, :15, :30 and :45)</td>
-</tr>
-<tr>
 <td>Quota sync from expressions</td>
-<td>The limit, the remaining and the reset come from one header each</td>
-<td>Strava (two windows packed in one header), APIs that report their quota in the body</td>
-</tr>
-<tr>
-<td>Rate limiting signaled other than by a status</td>
-<td><code>errors.rateLimited</code> matches HTTP statuses</td>
-<td>VirusTotal v2 (204 without a body), APIs answering 200 with an error object</td>
+<td>The limit, the remaining and the reset come from one header each, as a number; <a href="../adr/0018-engine-gaps/">ADR 0018</a> decides CEL expressions in their place</td>
+<td>Several values packed in one header (Cloudflare, the IETF <code>RateLimit</code> draft), resets as a duration or a timestamp (OpenAI, Claude), APIs that report their quota in the body</td>
 </tr>
 </tbody>
 </table>
-<p>Windows that start at the first request (ThousandEyes) are not a gap when the API sends a reset header: every response sets the end of the window to the provider's (<a href="../spec/04-budget-engine/#header-sync"><code>04-budget-engine.md</code></a>, Header sync). They would be one for an API that sends none.</p>
+<p>Three patterns look like gaps and are not:</p>
+<ul>
+<li><strong>Windows of any duration</strong> (5 or 15 minutes): a rolling window of that duration never exceeds a fixed one (<a href="../spec/04-budget-engine/#quota---rolling-window"><code>04-budget-engine.md</code></a>).</li>
+<li><strong>Rate limiting signaled by another status, a header or the body</strong> (GitHub answers 403, Cato Networks 200 with an error): <code>errors.rateLimited.statuses</code> and <code>errors.rateLimited.when</code> (<a href="../spec/04-budget-engine/#429-handling"><code>04-budget-engine.md</code></a>).</li>
+<li><strong>Windows that start at the first request</strong> (ThousandEyes), when the API sends a reset header: every response sets the end of the window to the provider's (<a href="../spec/04-budget-engine/#header-sync"><code>04-budget-engine.md</code></a>, Header sync). They would be one for an API that sends none.</li>
+</ul>
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Strava rate limits: https://developers.strava.com/docs/rate-limits/</li>

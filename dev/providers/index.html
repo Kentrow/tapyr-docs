@@ -410,6 +410,8 @@
       
         
       
+        
+      
     
     
     
@@ -1110,6 +1112,8 @@
       
         
       
+        
+      
     
     
     
@@ -1478,6 +1482,33 @@
     
   
   unifi-site-manager
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  github
 
     
   </span>
@@ -2430,6 +2461,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -2933,6 +2968,60 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0018-engine-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0018 - Remaining engine gaps: rate limiting recognized by an expression, quota sync from expressions later, no new window
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0019-config-v1beta1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0019 - Configuration format tapyr/v1beta1: eight breaking changes, templates listed in the account, a migration that keeps the comments
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -3129,13 +3218,19 @@
 </tr>
 <tr>
 <td><a href="../providers/example-oauth/"><code>example-oauth</code></a></td>
-<td>Vendor-neutral example of the oauth2_authorization_code auth type, served by tapyr sim, for development, tests and demos</td>
+<td>Vendor-neutral example of the oauth2AuthorizationCode auth type, served by tapyr sim, for development, tests and demos</td>
 <td>Official</td>
 <td>Simulator only</td>
 </tr>
 <tr>
 <td><a href="../providers/example-sim/"><code>example-sim</code></a></td>
 <td>Vendor-neutral example API, served by tapyr sim, for development, tests and demos</td>
+<td>Official</td>
+<td>Simulator only</td>
+</tr>
+<tr>
+<td><a href="../providers/github/"><code>github</code></a></td>
+<td>GitHub REST API (repositories, GitHub Actions workflow runs, rate limits)</td>
 <td>Official</td>
 <td>Simulator only</td>
 </tr>
@@ -3247,6 +3342,7 @@
 </code></pre></div>
 <ul>
 <li>Serials, MAC and IP addresses, identifiers, names, emails, phone numbers, coordinates and addresses are replaced by consistent pseudonyms that keep their format (a MAC stays a MAC, an identifier keeps its length and its digits); the same value gets the same pseudonym in every page and in the request variables, so the recording stays consistent.</li>
+<li>Your credentials and tokens are removed wherever a response sends them back, and the fields named after a secret (<code>password</code>, <code>psk</code>, <code>token</code>, <code>community</code>, <code>pin</code>...) are replaced by <code>redacted</code>.</li>
 <li><code>anonymize.yaml</code> adds rules and exceptions:</li>
 </ul>
 <div class="highlight"><pre><span></span><code><span class="nt">replace</span><span class="p">:</span>
@@ -3255,7 +3351,7 @@
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"data[*].model"</span>
 </code></pre></div>
 <ul>
-<li><code>report.txt</code> lists every replaced path and rule, never a value. <strong>Review the recording before committing anything</strong>: free-text fields can still hold identifying data.</li>
+<li><code>report.txt</code> lists every replaced path and rule, never a value. <strong>Review the recording before committing anything</strong>: free-text fields can still hold identifying data, and a secret under a generic name (<code>key</code>, <code>value</code>) is not recognized.</li>
 <li>Only the <abbr title="Response headers in which an API announces its quota: its maximum, what is left, when it resets.">quota headers</abbr> of the provider and <code>Retry-After</code> are recorded; request credentials never are.</li>
 <li>Run it with the configuration and <code>TAPYR_STATE_KEY</code> of <code>tapyr run</code>: it reads the token pair an auth plugin stored (<code>aruba-central-classic</code>), read-only, and never renews a rotating refresh token, which would leave <code>tapyr run</code> with a spent one.</li>
 </ul>

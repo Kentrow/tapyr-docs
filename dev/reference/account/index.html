@@ -408,6 +408,8 @@
       
         
       
+        
+      
     
     
     
@@ -1108,6 +1110,8 @@
       
         
       
+        
+      
     
     
     
@@ -1338,6 +1342,33 @@
     
   
   unifi-site-manager
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  github
 
     
   </span>
@@ -1745,6 +1776,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         TLSClient
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#percent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Percent
       </span>
     </span>
   </a>
@@ -2427,6 +2469,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -2930,6 +2976,60 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0018-engine-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0018 - Remaining engine gaps: rate limiting recognized by an expression, quota sync from expressions later, no new window
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0019-config-v1beta1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0019 - Configuration format tapyr/v1beta1: eight breaking changes, templates listed in the account, a migration that keeps the comments
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -3064,6 +3164,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#percent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Percent
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3089,7 +3200,7 @@
 
 <h1 id="account">Account<a class="headerlink" href="#account" title="Permanent link">&para;</a></h1>
 <p>An instance of a provider with credentials, params, targets and labels.</p>
-<p>Schema: <a href="https://github.com/Kentrow/tapyr/blob/main/schemas/v1alpha1/account.json"><code>account.json</code></a>. Explanations and examples: <a href="../../spec/03-configuration/#account">configuration model</a>.</p>
+<p>Schema: <a href="https://github.com/Kentrow/tapyr/blob/main/schemas/v1beta1/account.json"><code>account.json</code></a>. Explanations and examples: <a href="../../spec/03-configuration/#account">configuration model</a>.</p>
 <table>
 <thead>
 <tr>
@@ -3102,7 +3213,7 @@
 <tbody>
 <tr>
 <td><code>apiVersion</code></td>
-<td><code>tapyr/v1alpha1</code></td>
+<td><code>tapyr/v1beta1</code></td>
 <td>yes</td>
 <td>Version of the configuration format.</td>
 </tr>
@@ -3168,7 +3279,7 @@
 <td><code>budget</code></td>
 <td><a href="#accountbudget">AccountBudget</a></td>
 <td></td>
-<td><abbr title="The part of every quota an account may spend, budget.share on the account (0.5 leaves half for other tools using the same credentials).">Budget share</abbr> of this account.</td>
+<td><abbr title="The part of every quota an account may spend, budget.share on the account (50% leaves half for other tools using the same credentials).">Budget share</abbr> of this account.</td>
 </tr>
 <tr>
 <td><code>labels</code></td>
@@ -3201,6 +3312,12 @@
 <td>Targets of a multi-target account (for example one entry per device). Jobs run once per target.</td>
 </tr>
 <tr>
+<td><code>templates</code></td>
+<td>list of <a href="#name">Name</a></td>
+<td></td>
+<td>Templates are the job templates of the provider to collect, each one as a job named &lt;account&gt;.&lt;template&gt; with the interval and the priority of the template, sent to all outputs. A Job of the same account and template replaces the entry, to set something else. Minimum items 1.</td>
+</tr>
+<tr>
 <td><code>tls</code></td>
 <td><a href="#tlsclient">TLSClient</a></td>
 <td></td>
@@ -3230,9 +3347,9 @@
 </tr>
 <tr>
 <td><code>share</code></td>
-<td>number</td>
+<td><a href="#percent">Percent</a></td>
 <td></td>
-<td>Share of every quota limit Tapyr may use, when other consumers share the same credentials. In (0, 1]. Default <code>1</code>. Greater than 0. Maximum 1.</td>
+<td>Share of every quota limit Tapyr may use, when other consumers share the same credentials: more than 0%, at most 100%. Default <code>100%</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -3329,6 +3446,8 @@
 </tr>
 </tbody>
 </table>
+<h2 id="percent">Percent<a class="headerlink" href="#percent" title="Permanent link">&para;</a></h2>
+<p>Type: string. Pattern <code>^[0-9]+(\.[0-9]+)?%$</code>. Examples <code>10%</code>.</p>
 
 
 

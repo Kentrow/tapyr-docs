@@ -408,6 +408,8 @@
       
         
       
+        
+      
     
     
     
@@ -1108,6 +1110,8 @@
       
         
       
+        
+      
     
     
     
@@ -1338,6 +1342,33 @@
     
   
   unifi-site-manager
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  github
 
     
   </span>
@@ -2619,6 +2650,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -3125,6 +3160,60 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0018-engine-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0018 - Remaining engine gaps: rate limiting recognized by an expression, quota sync from expressions later, no new window
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0019-config-v1beta1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0019 - Configuration format tapyr/v1beta1: eight breaking changes, templates listed in the account, a migration that keeps the comments
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -3493,7 +3582,7 @@
 <h2 id="limit-kinds">Limit kinds<a class="headerlink" href="#limit-kinds" title="Permanent link">&para;</a></h2>
 <h3 id="rate---token-bucket"><code>rate</code> - token bucket<a class="headerlink" href="#rate---token-bucket" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">org-rate</span>
-<span class="w">  </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rate</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rate</span>
 <span class="w">  </span><span class="nt">rate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10/s</span><span class="w">          </span><span class="c1"># refill rate</span>
 <span class="w">  </span><span class="nt">burst</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span><span class="w">           </span><span class="c1"># bucket capacity (default: rate per second, minimum 1)</span>
 <span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> by</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">account</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"var:organizationId"</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
@@ -3501,14 +3590,14 @@
 <p>In-memory. Requests wait for a token (bounded by the request's deadline). When the burst is 2 or more, a request also leaves one token in the bucket: requests leave at the pace of the limit but reach the provider with a varying latency, and a provider bucket of the same size would refuse one that arrives slightly early. The token in hand keeps the provider's bucket one token ahead, which absorbs up to one interval of jitter; the sustained rate is unchanged and a burst is one request shorter. The simulator enforces the full burst.</p>
 <h3 id="concurrency"><code>concurrency</code><a class="headerlink" href="#concurrency" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ip-concurrency</span>
-<span class="w">  </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">concurrency</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">concurrency</span>
 <span class="w">  </span><span class="nt">max</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
 <span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> by</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">instance</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
 </code></pre></div>
 <p>In-memory semaphore. Released when the response is fully read or the request fails.</p>
 <h3 id="quota---fixed-window"><code>quota</code> - fixed window<a class="headerlink" href="#quota---fixed-window" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">daily</span>
-<span class="w">  </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">quota</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">quota</span>
 <span class="w">  </span><span class="nt">max</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5000</span><span class="w">                 </span><span class="c1"># or "auto" (learned from headers, see Header sync)</span>
 <span class="w">  </span><span class="c1"># initialMax: 5000        # required with max: auto, used until a header is seen</span>
 <span class="w">  </span><span class="nt">window</span><span class="p">:</span>
@@ -3533,12 +3622,13 @@
 </ul>
 <h3 id="quota---rolling-window"><code>quota</code> - rolling window<a class="headerlink" href="#quota---rolling-window" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rolling-24h</span>
-<span class="w">  </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">quota</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">quota</span>
 <span class="w">  </span><span class="nt">max</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10000</span>
 <span class="w">  </span><span class="nt">window</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> rolling</span><span class="p">:</span><span class="w"> </span><span class="nv">24h</span><span class="w"> </span><span class="p p-Indicator">}</span>
 <span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> by</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">credential</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
 </code></pre></div>
 <p>Persistent. Implemented with per-minute buckets (bounded memory, 1-minute precision).</p>
+<p>A rolling window takes any duration from one minute, so it also declares the fixed windows that are not a calendar period, such as 15 minutes aligned on :00, :15, :30 and :45 (<code>window: { rolling: 15m }</code>): what never exceeds the maximum over any 15 minutes does not exceed it between two resets either. The cost: after a burst that empties the quota just before a reset, Tapyr waits for the burst to age instead of resuming at the reset (<a href="../../adr/0018-engine-gaps/">ADR 0018</a>).</p>
 <h3 id="applicability-filters">Applicability filters<a class="headerlink" href="#applicability-filters" title="Permanent link">&para;</a></h3>
 <p>A limit applies to a request only if its scope can be resolved and its filters match:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">appliesTo</span><span class="p">:</span>
@@ -3602,7 +3692,7 @@
 <li>Collect applicable limits and compute scope keys.</li>
 <li>Reject immediately if:</li>
 <li>a scope is <strong>penalized</strong> (after a 429 with <code>Retry-After</code>) and the penalty outlasts the request deadline,</li>
-<li>a quota scope is <strong>exhausted</strong> for the current window (taking <abbr title="The part of every quota an account may spend, budget.share on the account (0.5 leaves half for other tools using the same credentials).">budget share</abbr> and reserves into account),</li>
+<li>a quota scope is <strong>exhausted</strong> for the current window (taking <abbr title="The part of every quota an account may spend, budget.share on the account (50% leaves half for other tools using the same credentials).">budget share</abbr> and reserves into account),</li>
 <li>the account's <abbr title="Protects an account (or a target) that keeps failing: after 5 consecutive transient failures it opens, and Tapyr stops calling, so no quota is spent.">circuit breaker</abbr> is open.
    The refusal carries a reason (<code>quota_exhausted</code>, <code>penalized</code>, <code>circuit_open</code>, <code>deadline</code>).</li>
 <li>Otherwise, acquire every applicable limit atomically under the engine lock: quota units (check and increment), concurrency slots and rate tokens. When a concurrency slot or a rate token is not available, the request acquires nothing and waits; if the wait would exceed the deadline, it is refused with <code>deadline</code>.</li>
@@ -3635,7 +3725,15 @@
 <p>A quota limit counts one unit per granted request, whatever the request. An API that counts something else (points per query, units per method, credits) has no cost to declare yet: <a href="../../adr/0017-request-cost/">ADR 0017</a> decides its shape, a list of <code>appliesTo</code> filters with a number of units on the quota limit, implemented with the first package that needs it.</p>
 <p>Until then, an API that counts points can be tried with <code>max</code> in points and <code>sync.remainingHeader</code> on the provider's header in points. Header sync corrects the remaining budget after every response, but the difference between the real cost and the one unit counted shows as external consumption (<code>tapyr_budget_external_usage</code>), the planner projects it as another client's to the reset, and a burst between two responses can overshoot by the cost it did not count. Endpoints of one fixed cost and free ones are declared today with a quota limited to the costly endpoints by <code>appliesTo</code>.</p>
 <h2 id="429-handling">429 handling<a class="headerlink" href="#429-handling" title="Permanent link">&para;</a></h2>
-<p>When a response matches <code>errors.rateLimited</code>:</p>
+<p>A response matches <code>errors.rateLimited</code> when its status is in <code>statuses</code> (default <code>[429]</code>; an API that answers 204 over a quota declares <code>statuses: [204, 429]</code>) or when the optional expression <code>when</code> is true. <code>when</code> is for APIs that reuse a status: a 403 that is also a missing permission, a 200 with an error in its body.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">errors</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">rateLimited</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">when</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">&gt;-</span>
+<span class="w">      </span><span class="no">response.status == 403 &amp;&amp;</span>
+<span class="w">      </span><span class="no">response.headers[?"x-ratelimit-remaining"].orValue([""])[0] == "0"</span>
+</code></pre></div>
+<p>It is a CEL expression returning a bool, with the variables <code>response</code> and <code>now</code> (<a href="../06-mapping-and-outputs/">06</a>). An expression that fails, on an absent field for example, counts as false: the response follows its status. Token and login requests are recognized by <code>statuses</code> only. The executor evaluates it and passes the verdict to the engine with the outcome of the request.</p>
+<p>When a response matches:</p>
 <ul>
 <li>Determine the penalty duration from <code>Retry-After</code> (seconds or HTTP date), else from the provider default (<code>errors.rateLimited.defaultPenalty</code>, default 2s), with exponential growth on consecutive 429s for the same scope (cap 10 minutes).</li>
 <li>Apply the penalty to the <strong>narrowest scope</strong> among applicable limits by default, or to all applicable scopes if <code>errors.rateLimited.penalize: all</code>.</li>

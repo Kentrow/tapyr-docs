@@ -408,6 +408,8 @@
       
         
       
+        
+      
     
     
     
@@ -1108,6 +1110,8 @@
       
         
       
+        
+      
     
     
     
@@ -1338,6 +1342,33 @@
     
   
   unifi-site-manager
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  github
 
     
   </span>
@@ -1965,6 +1996,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#simulationratelimited" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SimulationRateLimited
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#simulationroute" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2458,6 +2500,10 @@
   
     
     
+      
+        
+      
+        
       
         
       
@@ -2996,6 +3042,60 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0018-engine-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0018 - Remaining engine gaps: rate limiting recognized by an expression, quota sync from expressions later, no new window
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0019-config-v1beta1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0019 - Configuration format tapyr/v1beta1: eight breaking changes, templates listed in the account, a migration that keeps the comments
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -3102,6 +3202,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         SimulationInventory
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#simulationratelimited" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SimulationRateLimited
       </span>
     </span>
   </a>
@@ -3221,7 +3332,7 @@
 
 <h1 id="simulation">Simulation<a class="headerlink" href="#simulation" title="Permanent link">&para;</a></h1>
 <p>The simulator of a provider package (sim/sim.yaml).</p>
-<p>Schema: <a href="https://github.com/Kentrow/tapyr/blob/main/schemas/v1alpha1/simulation.json"><code>simulation.json</code></a>. Explanations and examples: <a href="../../spec/03-configuration/#provider-packages">configuration model</a>.</p>
+<p>Schema: <a href="https://github.com/Kentrow/tapyr/blob/main/schemas/v1beta1/simulation.json"><code>simulation.json</code></a>. Explanations and examples: <a href="../../spec/03-configuration/#provider-packages">configuration model</a>.</p>
 <table>
 <thead>
 <tr>
@@ -3234,7 +3345,7 @@
 <tbody>
 <tr>
 <td><code>apiVersion</code></td>
-<td><code>tapyr/v1alpha1</code></td>
+<td><code>tapyr/v1beta1</code></td>
 <td>yes</td>
 <td>Version of the configuration format.</td>
 </tr>
@@ -3327,6 +3438,12 @@
 <td><code>portOffset</code> is the port of the simulator in tapyr sim --all, as an offset from --listen-base, so that adding a package does not move the others. Simulators without one take the ports after the largest declared offset, in provider name order. Minimum 0.</td>
 </tr>
 <tr>
+<td><code>rateLimited</code></td>
+<td><a href="#simulationratelimited">SimulationRateLimited</a></td>
+<td></td>
+<td><code>rateLimited</code> is the answer to a request over a limit, for APIs that do not answer 429 with a Retry-After header. Token and login endpoints always answer 429.</td>
+</tr>
+<tr>
 <td><code>routes</code></td>
 <td>list of <a href="#simulationroute">SimulationRoute</a></td>
 <td>yes</td>
@@ -3394,6 +3511,38 @@
 </tr>
 </tbody>
 </table>
+<h2 id="simulationratelimited">SimulationRateLimited<a class="headerlink" href="#simulationratelimited" title="Permanent link">&para;</a></h2>
+<p>SimulationRateLimited is the answer to a request over a limit.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>body</code></td>
+<td>object</td>
+<td></td>
+<td>Body is the JSON object of the answer (default: an error and its reason).</td>
+</tr>
+<tr>
+<td><code>retryAfter</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>retryAfter</code> sends the Retry-After header. Default <code>true</code>.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>integer</td>
+<td></td>
+<td>Status code of the answer. Another status than those of the provider (errors.rateLimited.statuses) needs errors.rateLimited.when. Default <code>429</code>. Minimum 200. Maximum 599.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="simulationroute">SimulationRoute<a class="headerlink" href="#simulationroute" title="Permanent link">&para;</a></h2>
 <p>SimulationRoute is an endpoint of the simulator.</p>
 <table>
@@ -3416,7 +3565,7 @@
 <td><code>pagination</code></td>
 <td>string</td>
 <td></td>
-<td>Pagination serves the fixture items page by page. Its parameters come from the job templates requesting this path, or from the provider. Default <code>none</code>. One of <code>none</code>, <code>offset</code>, <code>page</code>, <code>link_header</code>, <code>cursor</code>, <code>expression</code>.</td>
+<td>Pagination serves the fixture items page by page. Its parameters come from the job templates requesting this path, or from the provider. Default <code>none</code>. One of <code>none</code>, <code>offset</code>, <code>page</code>, <code>linkHeader</code>, <code>cursor</code>, <code>expression</code>.</td>
 </tr>
 <tr>
 <td><code>path</code></td>
@@ -3448,7 +3597,7 @@
 <td><code>authorizationCode</code></td>
 <td>list of <a href="#simulationauthcodeclient">SimulationAuthCodeClient</a></td>
 <td></td>
-<td><code>authorizationCode</code> lists the clients of the authorize, token and device endpoints with auth type oauth2_authorization_code.</td>
+<td><code>authorizationCode</code> lists the clients of the authorize, token and device endpoints with auth type oauth2AuthorizationCode.</td>
 </tr>
 <tr>
 <td><code>basic</code></td>
@@ -3466,7 +3615,7 @@
 <td><code>clients</code></td>
 <td>list of <a href="#simulationclient">SimulationClient</a></td>
 <td></td>
-<td>Clients accepted by the token endpoint with auth type oauth2_client_credentials.</td>
+<td>Clients accepted by the token endpoint with auth type oauth2ClientCredentials.</td>
 </tr>
 <tr>
 <td><code>header</code></td>
@@ -3478,7 +3627,7 @@
 <td><code>logins</code></td>
 <td>list of <a href="#simulationbasiccredential">SimulationBasicCredential</a></td>
 <td></td>
-<td>Logins accepted by the login endpoint with auth type session_login: the login body must carry both values.</td>
+<td>Logins accepted by the login endpoint with auth type sessionLogin: the login body must carry both values.</td>
 </tr>
 <tr>
 <td><code>plugin</code></td>

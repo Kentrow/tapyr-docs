@@ -410,6 +410,8 @@
       
         
       
+        
+      
     
     
     
@@ -1110,6 +1112,8 @@
       
         
       
+        
+      
     
     
     
@@ -1478,6 +1482,33 @@
     
   
   unifi-site-manager
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  github
 
     
   </span>
@@ -2430,6 +2461,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -2933,6 +2968,60 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0018-engine-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0018 - Remaining engine gaps: rate limiting recognized by an expression, quota sync from expressions later, no new window
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0019-config-v1beta1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0019 - Configuration format tapyr/v1beta1: eight breaking changes, templates listed in the account, a migration that keeps the comments
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -3169,7 +3258,7 @@
 <h2 id="auth-setup">Auth setup<a class="headerlink" href="#auth-setup" title="Permanent link">&para;</a></h2>
 <p><a href="../../configure-accounts/">Configure your accounts</a> walks through a configuration of your own: the account, its jobs, an output and the checks before the first request.</p>
 <p>Give Tapyr the <code>username</code> and <code>password</code> of the RutOS user as secrets, and the address of each router as the <code>baseURL</code> param of its target (see <code>examples/rutos.yaml</code>).</p>
-<p><code>session_login</code>: <code>POST /api/login</code> with the username and password answers a bearer token valid 5 minutes (<code>api_session_timeout</code>, 300 seconds by default). Tapyr keeps one session per router (<code>perTarget</code>), renews it 30 seconds before it expires and <strong>logs the replaced session out</strong> (<code>POST /api/logout</code>), and logs out every session when it stops: RutOS keeps sessions open after their token expires and its memory grows when a client logs in repeatedly (<a href="https://community.teltonika.lt/t/memory-leak-in-rutm52-with-rutm-r-00-07-24-1/20400">Teltonika community</a>).</p>
+<p><code>sessionLogin</code>: <code>POST /api/login</code> with the username and password answers a bearer token valid 5 minutes (<code>api_session_timeout</code>, 300 seconds by default). Tapyr keeps one session per router (<code>perTarget</code>), renews it 30 seconds before it expires and <strong>logs the replaced session out</strong> (<code>POST /api/logout</code>), and logs out every session when it stops: RutOS keeps sessions open after their token expires and its memory grows when a client logs in repeatedly (<a href="https://community.teltonika.lt/t/memory-leak-in-rutm52-with-rutm-r-00-07-24-1/20400">Teltonika community</a>).</p>
 <h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

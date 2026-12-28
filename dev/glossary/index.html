@@ -410,6 +410,8 @@
       
         
       
+        
+      
     
     
     
@@ -1694,6 +1696,8 @@
       
         
       
+        
+      
     
     
     
@@ -1924,6 +1928,33 @@
     
   
   unifi-site-manager
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  github
 
     
   </span>
@@ -2876,6 +2907,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -3367,6 +3402,60 @@
     
   
   ADR 0017 - Request cost: a fixed cost per endpoint on quota limits, added when a package needs it
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0018-engine-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0018 - Remaining engine gaps: rate limiting recognized by an expression, quota sync from expressions later, no new window
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0019-config-v1beta1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0019 - Configuration format tapyr/v1beta1: eight breaking changes, templates listed in the account, a migration that keeps the comments
 
     
   </span>
@@ -4003,13 +4092,13 @@
 <h2 id="budget">Budget<a class="headerlink" href="#budget" title="Permanent link">&para;</a></h2>
 <p>What a quota leaves to Tapyr until its reset: its maximum, times the <a href="#budget-share">budget share</a>, minus what is already spent and the <a href="#retry-reserve">retry reserve</a>. The planner fits the jobs into it. In the web UI: <strong>Available</strong>, on the Plan page.</p>
 <h2 id="budget-share">Budget share<a class="headerlink" href="#budget-share" title="Permanent link">&para;</a></h2>
-<p>The part of every quota an account may spend, <code>budget.share</code> on the account (<code>0.5</code> leaves half for other tools using the same credentials). Default: the whole quota.</p>
+<p>The part of every quota an account may spend, <code>budget.share</code> on the account (<code>50%</code> leaves half for other tools using the same credentials). Default: the whole quota.</p>
 <h2 id="burst">Burst<a class="headerlink" href="#burst" title="Permanent link">&para;</a></h2>
 <p>The number of requests a <a href="#rate-limit">rate limit</a> lets through at once after a quiet period, before it falls back to its rate: the size of its token bucket.</p>
 <h2 id="circuit-breaker">Circuit breaker<a class="headerlink" href="#circuit-breaker" title="Permanent link">&para;</a></h2>
 <p>Protects an account (or a target) that keeps failing: after 5 consecutive transient failures it <strong>opens</strong>, and Tapyr stops calling, so no quota is spent. After a cooldown (2 minutes, doubling up to 30) it is <strong>half-open</strong>: the next run is a probe, which closes it on success and opens it again on failure. See <a href="../concepts/#failures">Failures</a>.</p>
 <h2 id="concurrency-limit">Concurrency limit<a class="headerlink" href="#concurrency-limit" title="Permanent link">&para;</a></h2>
-<p>A limit on the requests in flight at the same time (<code>kind: concurrency</code>): a request waits for a free slot. In the web UI: "requests at once".</p>
+<p>A limit on the requests in flight at the same time (<code>type: concurrency</code>): a request waits for a free slot. In the web UI: "requests at once".</p>
 <h2 id="credential">Credential<a class="headerlink" href="#credential" title="Permanent link">&para;</a></h2>
 <p>A set of secret values. A limit scoped by credential is shared by the accounts that use the same secrets, even under different names. Tapyr keys it by a salted hash and never shows the secret; the status API and the web UI name the accounts that share it.</p>
 <h2 id="desired-interval">Desired interval<a class="headerlink" href="#desired-interval" title="Permanent link">&para;</a></h2>
@@ -4025,7 +4114,7 @@
 <h2 id="fan-out">Fan-out<a class="headerlink" href="#fan-out" title="Permanent link">&para;</a></h2>
 <p>A job whose template has <code>forEach</code>: it runs once per item listed by its parent, as many <a href="#instance">instances</a>. "The fan-out of a job" is also the number of its instances.</p>
 <h2 id="implicit-job">Implicit job<a class="headerlink" href="#implicit-job" title="Permanent link">&para;</a></h2>
-<p>The parent of a fan-out that no job of the account declares: Tapyr runs it for you, named <code>&lt;account&gt;.&lt;template&gt;</code> (<code>campus.meraki-organizations</code>), at priority <code>low</code>. You only declare the jobs whose metrics you want. The web UI names it by what it lists and for whom ("Networks, listed for network-devices"), with its technical name below, and <code>tapyr plan</code> lists the implicit jobs after the quotas.</p>
+<p>The parent of a fan-out that no job of the account declares: Tapyr runs it for you, named <code>&lt;account&gt;.&lt;template&gt;</code> (<code>campus.meraki-organizations</code>), at priority <code>low</code>. You only declare the jobs whose metrics you want: a parent listed in the <code>templates</code> of the account is a job like the others, at the priority of its template. The web UI names it by what it lists and for whom ("Networks, listed for network-devices"), with its technical name below, and <code>tapyr plan</code> lists the implicit jobs after the quotas.</p>
 <h2 id="infeasible-plan">Infeasible plan<a class="headerlink" href="#infeasible-plan" title="Permanent link">&para;</a></h2>
 <p>A plan in which the <code>critical</code> jobs alone spend more than a quota allows: they are never stretched, so nothing can make them fit. <code>tapyr plan</code> exits with code 3 and says what to change; <code>tapyr run</code> starts anyway, with a warning. In the web UI: <strong>does not fit</strong>.</p>
 <h2 id="instance">Instance<a class="headerlink" href="#instance" title="Permanent link">&para;</a></h2>
@@ -4035,17 +4124,17 @@
 <li><strong>A Tapyr instance</strong> is one running Tapyr process. A limit scoped by <code>instance</code> is shared by every account of the process: it stands for the limits a provider counts per source IP. The web UI and <code>tapyr plan</code> call this scope "the whole Tapyr process".</li>
 </ul>
 <h2 id="inventory">Inventory<a class="headerlink" href="#inventory" title="Permanent link">&para;</a></h2>
-<p>A job whose template lists items for others (<code>role: inventory</code>, or <code>both</code> when it also produces metrics). Its last answer is kept in the <a href="#state-store">state store</a>, so that a restart does not wait for discovery.</p>
+<p>A job whose template lists items for others (<code>extract.inventory</code>), and may produce metrics too. Its last answer is kept in the <a href="#state-store">state store</a>, so that a restart does not wait for discovery.</p>
 <h2 id="job">Job<a class="headerlink" href="#job" title="Permanent link">&para;</a></h2>
-<p>What to collect for an account: a template of its provider (or an inline request), at an interval and a <a href="#priority">priority</a>, towards every output or some of them. See <a href="../concepts/#jobs">Jobs</a>.</p>
+<p>What to collect for an account: a template of its provider (or an inline request), at an interval and a <a href="#priority">priority</a>, towards every output or some of them. It is an entry of the <code>templates</code> of the account, or a <code>Job</code> document. See <a href="../concepts/#jobs">Jobs</a>.</p>
 <h2 id="job-template">Job template<a class="headerlink" href="#job-template" title="Permanent link">&para;</a></h2>
-<p>A request of a provider package and its mapping to metrics, which jobs name with <code>template</code>. <code>tapyr provider show &lt;name&gt;</code> lists the templates of a package, with their interval and metrics.</p>
+<p>A request of a provider package and its mapping to metrics, which an account lists in <code>templates</code> and a <code>Job</code> names with <code>template</code>. <code>tapyr provider show &lt;name&gt;</code> lists the templates of a package, with their interval and metrics.</p>
 <h2 id="limit">Limit<a class="headerlink" href="#limit" title="Permanent link">&para;</a></h2>
 <p>A rule of a provider API that Tapyr keeps to: a <a href="#rate-limit">rate limit</a>, a <a href="#concurrency-limit">concurrency limit</a> or a <a href="#quota">quota</a>, declared once in the provider package with its <a href="#scope">scope</a> and the source of its value. The Budgets page shows every limit with its current state.</p>
 <h2 id="not-collected">Not collected<a class="headerlink" href="#not-collected" title="Permanent link">&para;</a></h2>
 <p>A job whose metrics no output keeps (every output drops them by name): it makes no API call and spends no quota, and its quota goes to the other jobs. <code>tapyr validate</code> and <code>tapyr plan</code> warn about it. See <a href="../outputs/#sending-less-to-an-output">Sending less to an output</a>.</p>
 <h2 id="output">Output<a class="headerlink" href="#output" title="Permanent link">&para;</a></h2>
-<p>Where the samples go: <code>prometheus</code> (served on <code>/metrics</code> for a scrape), <code>remote_write</code> or <code>otlp</code>. Each push output has its own queue, so a slow backend never holds back the others. See <a href="../outputs/">Outputs</a>.</p>
+<p>Where the samples go: <code>prometheus</code> (served on <code>/metrics</code> for a scrape), <code>remoteWrite</code> or <code>otlp</code>. Each push output has its own queue, so a slow backend never holds back the others. See <a href="../outputs/">Outputs</a>.</p>
 <h2 id="pages-per-run">Pages per run<a class="headerlink" href="#pages-per-run" title="Permanent link">&para;</a></h2>
 <p>The requests a run makes when the answer comes in several pages: the median of the last runs, else the estimate of the template, else 1. The planner multiplies it by the <a href="#instance">instances</a> and the runs per window.</p>
 <h2 id="penalty">Penalty<a class="headerlink" href="#penalty" title="Permanent link">&para;</a></h2>
@@ -4065,11 +4154,11 @@
 <h2 id="provider-package">Provider package<a class="headerlink" href="#provider-package" title="Permanent link">&para;</a></h2>
 <p>A directory that describes one provider: the <code>Provider</code> document, its <a href="#job-template">job templates</a>, a <a href="#simulator">simulator</a>, a Grafana dashboard and a README, in YAML and CEL. The built-in packages come with the binary; <code>settings.providerPaths</code> adds your own. See <a href="../providers/">Providers</a>.</p>
 <h2 id="quota">Quota<a class="headerlink" href="#quota" title="Permanent link">&para;</a></h2>
-<p>A number of calls per window (<code>kind: quota</code>): per minute, hour, day, week or month, or per rolling period. Once it is spent, Tapyr makes no more calls in its scope until the <a href="#window">reset</a>. In the web UI: "calls per day", "calls per 1h, rolling".</p>
+<p>A number of calls per window (<code>type: quota</code>): per minute, hour, day, week or month, or per rolling period. Once it is spent, Tapyr makes no more calls in its scope until the <a href="#window">reset</a>. In the web UI: "calls per day", "calls per 1h, rolling".</p>
 <h2 id="quota-headers">Quota headers<a class="headerlink" href="#quota-headers" title="Permanent link">&para;</a></h2>
 <p>Response headers in which an API announces its quota: its maximum, what is left, when it resets. When a provider declares them, Tapyr follows them: it learns the real maximum, measures the <a href="#external-usage">external usage</a> and never spends more than the API says is left. In the web UI: "reported by the API", next to <strong>Remaining</strong> on the Budgets page.</p>
 <h2 id="rate-limit">Rate limit<a class="headerlink" href="#rate-limit" title="Permanent link">&para;</a></h2>
-<p>A limit on requests per second or per minute (<code>kind: rate</code>), as a token bucket: a request waits for a token, and a <a href="#burst">burst</a> can go at once.</p>
+<p>A limit on requests per second or per minute (<code>type: rate</code>), as a token bucket: a request waits for a token, and a <a href="#burst">burst</a> can go at once.</p>
 <h2 id="replan">Replan<a class="headerlink" href="#replan" title="Permanent link">&para;</a></h2>
 <p>The <a href="#planner">planner</a> computing the <a href="#plan">plan</a> again from what is left in each window, so that a morning of retries or another client tightens the afternoon instead of exhausting the quota.</p>
 <h2 id="retry-reserve">Retry reserve<a class="headerlink" href="#retry-reserve" title="Permanent link">&para;</a></h2>

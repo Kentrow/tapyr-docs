@@ -408,6 +408,8 @@
       
         
       
+        
+      
     
     
     
@@ -1108,6 +1110,8 @@
       
         
       
+        
+      
     
     
     
@@ -1338,6 +1342,33 @@
     
   
   unifi-site-manager
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  github
 
     
   </span>
@@ -2419,6 +2450,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -2925,6 +2960,60 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0018-engine-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0018 - Remaining engine gaps: rate limiting recognized by an expression, quota sync from expressions later, no new window
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0019-config-v1beta1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0019 - Configuration format tapyr/v1beta1: eight breaking changes, templates listed in the account, a migration that keeps the comments
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -3142,8 +3231,8 @@
 <li>Budget engine: rate (token bucket), concurrency, fixed-window quotas (minute, hour, day, week, month, with reset time and timezone), rolling-window quotas; scopes (instance, account, target, credential, endpoint, request variables); header sync; 429 and <code>Retry-After</code> handling; <abbr title="The part of every quota kept for retries and for critical jobs, 10% by default (settings.budget.retryReserve): the planner leaves it out, so that a retry never finds the quota empty.">retry reserve</abbr>; priority-aware planning; persistent ledger.</li>
 <li><code>tapyr plan</code>: offline estimation of call consumption per quota and effective intervals.</li>
 <li><code>tapyr validate</code>: config and provider validation, including CEL type-checking.</li>
-<li>Collection: auth types <code>none</code>, <code>header</code>, <code>bearer</code>, <code>basic</code>, <code>oauth2_client_credentials</code>, <code>oauth2_authorization_code</code> (refresh tokens obtained once with a consent), <code>session_login</code> (generic login flow), plus the <code>aruba_central_classic</code> auth plugin (rotating refresh tokens).</li>
-<li>Pagination: <code>none</code>, <code>offset</code>, <code>page</code>, <code>link_header</code>, <code>cursor</code>, <code>expression</code>.</li>
+<li>Collection: auth types <code>none</code>, <code>header</code>, <code>bearer</code>, <code>basic</code>, <code>oauth2ClientCredentials</code>, <code>oauth2AuthorizationCode</code> (refresh tokens obtained once with a consent), <code>sessionLogin</code> (generic login flow), plus the <code>aruba_central_classic</code> auth plugin (rotating refresh tokens).</li>
+<li>Pagination: <code>none</code>, <code>offset</code>, <code>page</code>, <code>linkHeader</code>, <code>cursor</code>, <code>expression</code>.</li>
 <li>Discovery: jobs that fan out from the results of a parent job, with an inventory cache.</li>
 <li>Multi-target accounts (one account, N device endpoints, e.g. Teltonika RutOS routers).</li>
 <li>Retries with error classification, exponential backoff with jitter, <abbr title="Protects an account (or a target) that keeps failing: after 5 consecutive transient failures it opens, and Tapyr stops calling, so no quota is spent.">circuit breaker</abbr> per account.</li>

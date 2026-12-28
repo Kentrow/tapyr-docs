@@ -408,6 +408,8 @@
       
         
       
+        
+      
     
     
     
@@ -1108,6 +1110,8 @@
       
         
       
+        
+      
     
     
     
@@ -1338,6 +1342,33 @@
     
   
   unifi-site-manager
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  github
 
     
   </span>
@@ -2480,6 +2511,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -2974,6 +3009,60 @@
     
   
   ADR 0017 - Request cost: a fixed cost per endpoint on quota limits, added when a package needs it
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0018-engine-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0018 - Remaining engine gaps: rate limiting recognized by an expression, quota sync from expressions later, no new window
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0019-config-v1beta1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0019 - Configuration format tapyr/v1beta1: eight breaking changes, templates listed in the account, a migration that keeps the comments
 
     
   </span>
@@ -3671,7 +3760,7 @@
 <li>Standard fields: <code>ts</code> (from the injected clock), <code>level</code>, <code>msg</code>, <code>component</code>, and when relevant <code>provider</code>, <code>account</code>, <code>target</code>, <code>job</code>, <code>instance</code>, <code>run_id</code>, <code>endpoint</code>, <code>status</code>, <code>duration_ms</code>, <code>reason</code>.</li>
 <li>Per-request logs at <code>debug</code> level only. <code>info</code> logs: lifecycle, config reloads, plan changes, circuit transitions, quota exhaustion, auth events.</li>
 <li>Repetitive warnings are rate-limited (same message and key at most once per minute, with a suppressed count).</li>
-<li>Redaction: headers <code>Authorization</code>, <code>Cookie</code>, <code>Set-Cookie</code>, <code>X-*-Key</code>, <code>X-*-Token</code> and any configured secret value are replaced by <code>[REDACTED]</code>. A test asserts that no configured secret value appears in any log line produced by the test suite.</li>
+<li>Redaction: headers <code>Authorization</code>, <code>Cookie</code>, <code>Set-Cookie</code>, <code>X-*-Key</code>, <code>X-*-Token</code> and any configured secret value are replaced by <code>[REDACTED]</code>, whatever the encoding an API sends them back in. A test asserts that no configured secret value appears in any log line produced by the test suite.</li>
 </ul>
 <h2 id="implementation-notes">Implementation notes<a class="headerlink" href="#implementation-notes" title="Permanent link">&para;</a></h2>
 <ul>
@@ -3683,7 +3772,7 @@
 <li><strong>Durations</strong> are measured on the injected clock; histograms use the default buckets for seconds, powers of 4 from 256 bytes to 64 MiB for sizes and powers of 2 up to 1024 for pages.</li>
 <li><strong>Push.</strong> <code>selfMetrics.outputs</code> gathers the registry every <code>selfMetrics.interval</code> (default 30s) and enqueues the result in the given outputs as the pseudo job instance <code>tapyr_self</code> (histograms as <code>_bucket</code>, <code>_sum</code> and <code>_count</code> counters). Self-metrics keep their own <code>job</code> label; no label is added. They bypass the series registry: no deduplication and no stale markers.</li>
 <li><strong>Health.</strong> <code>/healthz</code> answers 503 when the flush loop (every 5 seconds) has not ticked for 30 seconds on the injected clock. <code>/readyz</code> answers 503 with <code>{"ready": false, "reasons": [...]}</code> until the state store answers a ping, the configuration is loaded and every output has started its sender loop. <code>conditions</code> lists the accounts whose credentials need a manual re-bootstrap (auth plugins), without failing the readiness: the other accounts keep collecting.</li>
-<li><strong>Redaction.</strong> A <code>slog</code> handler wraps every logger of <code>tapyr run</code>: values of configured secrets and of tokens obtained by authenticators (4 characters or more; a shorter secret is reported at startup as too short to be redacted) are replaced by <code>[REDACTED]</code> in messages and string attributes, and attributes named after a redacted header are replaced whole. The CLI test helpers fail any test whose captured logs contain a secret of its environment.</li>
+<li><strong>Redaction.</strong> A <code>slog</code> handler wraps every logger of <code>tapyr run</code>: values of configured secrets and of tokens obtained by authenticators (4 characters or more; a shorter secret is reported at startup as too short to be redacted) are replaced by <code>[REDACTED]</code> in messages and string attributes, and attributes named after a redacted header are replaced whole. A value is recognized in the forms an API can send it back in: as it is, escaped in a JSON string, percent-encoded in a URL, and as the encoded credentials of a basic <code>Authorization</code> header. The errors that quote a response redact it before they cut it, since the beginning of a secret is no longer recognized. Run errors, the last error of an output, the headers and bodies of the live debug and the recordings go through the same redactor. The CLI test helpers fail any test whose captured logs contain a secret of its environment.</li>
 </ul>
 <h2 id="shipped-dashboards-and-alerts">Shipped dashboards and alerts<a class="headerlink" href="#shipped-dashboards-and-alerts" title="Permanent link">&para;</a></h2>
 <ul>

@@ -408,6 +408,8 @@
       
         
       
+        
+      
     
     
     
@@ -1108,6 +1110,8 @@
       
         
       
+        
+      
     
     
     
@@ -1338,6 +1342,33 @@
     
   
   unifi-site-manager
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  github
 
     
   </span>
@@ -2514,6 +2545,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -3020,6 +3055,60 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0018-engine-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0018 - Remaining engine gaps: rate limiting recognized by an expression, quota sync from expressions later, no new window
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0019-config-v1beta1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0019 - Configuration format tapyr/v1beta1: eight breaking changes, templates listed in the account, a migration that keeps the comments
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -3314,6 +3403,11 @@
 <td></td>
 </tr>
 <tr>
+<td><code>tapyr migrate &lt;path&gt;... [--write]</code></td>
+<td>Convert files of the previous version of the format (see <a href="../03-configuration/#migration">Migration</a>): print the changes as a diff, or write them with <code>--write</code>; <code>-</code> converts the standard input to the standard output</td>
+<td>0 ok, 1 usage or file error, 2 a file cannot be converted (it is left as it is)</td>
+</tr>
+<tr>
 <td><code>tapyr provider list [--output table\|json] [--provider-path DIR ...]</code></td>
 <td>List built-in and user provider packages with versions; <code>json</code> is the <a href="#provider-catalog-output">provider catalog output</a></td>
 <td></td>
@@ -3325,7 +3419,7 @@
 </tr>
 <tr>
 <td><code>tapyr auth login &lt;account&gt; --secret-file FILE [--force] [--listen \| --device] [--provider-path DIR ...]</code></td>
-<td>Run the consent of an <code>oauth2_authorization_code</code> account (<a href="../../adr/0016-oauth2-authorization-code/">ADR 0016</a>) and write its refresh token to <code>FILE</code> (mode 0600; an existing file needs <code>--force</code>). By default it prints the authorization URL and reads the URL the browser was redirected to (or the code) from the standard input, checking its <code>state</code>; <code>--listen</code> serves the loopback redirect URL itself; <code>--device</code> uses the device authorization grant. PKCE S256 unless the package says <code>pkce: none</code>. Its token requests go through an in-memory budget engine with the provider limits; it never prints a token and never opens the state store</td>
+<td>Run the consent of an <code>oauth2AuthorizationCode</code> account (<a href="../../adr/0016-oauth2-authorization-code/">ADR 0016</a>) and write its refresh token to <code>FILE</code> (mode 0600; an existing file needs <code>--force</code>). By default it prints the authorization URL and reads the URL the browser was redirected to (or the code) from the standard input, checking its <code>state</code>; <code>--listen</code> serves the loopback redirect URL itself; <code>--device</code> uses the device authorization grant. PKCE S256 unless the package says <code>pkce: none</code>. Its token requests go through an in-memory budget engine with the provider limits; it never prints a token and never opens the state store</td>
 <td>0 ok, 1 usage or flow error, 2 invalid configuration or account</td>
 </tr>
 <tr>
@@ -3373,7 +3467,7 @@ Auth:        bearer
 Secrets, on the account as secrets: { NAME: { env: VAR } }:
   apiKey  required  Dashboard API key (read-only administrator recommended)
 
-Templates, named by a job as template: NAME (parents first):
+Templates, on the account as templates: [NAME, ...] (parents first):
   meraki-organizations
     every 1h, priority low, also lists items for other templates
     metrics: meraki_organization_api_enabled, meraki_organization_info
@@ -3393,7 +3487,7 @@ Example configuration: tapyr provider show meraki-dashboard --example
 </code></pre></div>
 <p><code>--example</code> prints the example configuration of the package (<code>examples/*.yaml</code>, the files one after the other) as it is, comments included, to copy and adapt. When it declares no <code>Output</code>, it ends with a commented one (a Prometheus endpoint) and the link to <a href="../../configure-accounts/">Configure your accounts</a>: without an output, its jobs collect nothing (<a href="../../adr/0013-unconsumed-jobs/">ADR 0013</a>). For every built-in package, that example with its output uncommented passes <code>tapyr validate</code> (<code>TestProviderShowExample</code>).</p>
 <h3 id="provider-catalog-output">Provider catalog output<a class="headerlink" href="#provider-catalog-output" title="Permanent link">&para;</a></h3>
-<p><code>tapyr provider list --output json</code> describes the packages the command lists, in precedence order, for the provider catalog of tapyr.eu (<a href="../../adr/0011-provider-ecosystem/">ADR 0011</a>): the site repository builds the catalog from the output of a tagged release, as it builds the documentation from <code>docsite export</code> (<a href="../../adr/0010-documentation-site/">ADR 0010</a>). It is an interface of the site repository. The keys are the camelCase names of the configuration fields they come from; an optional field without a value is left out.</p>
+<p><code>tapyr provider list --output json</code> describes the packages the command lists, in precedence order, for the provider catalog of tapyr.eu (<a href="../../adr/0011-provider-ecosystem/">ADR 0011</a>): the site repository builds the catalog from the output of a tagged release, as it builds the documentation from <code>docsite export</code> (<a href="../../adr/0010-documentation-site/">ADR 0010</a>). It is an interface of the site repository. The keys are the camelCase names of the configuration fields they come from, except <code>kind</code> of a limit and of its source, which the configuration calls <code>type</code>; an optional field without a value is left out.</p>
 <ul>
 <li><code>schemaVersion</code> (1): changes when a field is removed, renamed or changes meaning, never when one is added. Readers ignore unknown fields.</li>
 <li><code>tapyrVersion</code>: the version of the binary.</li>
@@ -3403,8 +3497,8 @@ Example configuration: tapyr provider show meraki-dashboard --example
 <li><code>origin</code>: <code>builtin</code>, or the directory of a user package; <code>status</code>: <code>active</code>, or <code>overridden</code> by a package of the same name listed before it;</li>
 <li><code>readme</code>: for a built-in package, the path of its README in this repository (<code>providers/&lt;name&gt;/README.md</code>); the site maps it to the page of the documentation version it publishes;</li>
 <li><code>simulator</code>: whether the package has one; <code>auth</code>: the auth type, <code>plugin:&lt;name&gt;</code> for an auth plugin;</li>
-<li><code>params</code> and <code>secrets</code>: <code>name</code>, <code>required</code> and <code>description</code>, in the order of the package;</li>
-<li><code>templates</code>: <code>name</code>, <code>description</code>, the request <code>path</code>, <code>defaultInterval</code> (<code>5m</code>, <code>1h</code>), <code>defaultPriority</code> (<code>normal</code> when the template sets none), <code>role</code> (<code>metrics</code> when the template sets none), <code>forEach</code> (the template whose items it runs for, for a <abbr title="A job whose template has forEach: it runs once per item listed by its parent, as many instances.">fan-out</abbr>) and the sorted <code>metrics</code> names it produces;</li>
+<li><code>params</code> and <code>secrets</code>: <code>name</code>, <code>required</code>, <code>default</code> (params only) and <code>description</code>, in the order of the package;</li>
+<li><code>templates</code>: <code>name</code>, <code>description</code>, the request <code>path</code>, <code>defaultInterval</code> (<code>5m</code>, <code>1h</code>), <code>defaultPriority</code> (<code>normal</code> when the template sets none), <code>role</code> (<code>inventory</code>, <code>metrics</code> or <code>both</code>, from what the template extracts), <code>forEach</code> (the template whose items it runs for, for a <abbr title="A job whose template has forEach: it runs once per item listed by its parent, as many instances.">fan-out</abbr>) and the sorted <code>metrics</code> names it produces;</li>
 <li><code>limits</code>: <code>name</code>, <code>kind</code>, <code>value</code> (for humans, defaults applied: <code>10/s, burst 20</code>, <code>4 concurrent requests</code>, <code>100000 per month, reset on day 1 at 00:00 UTC</code>, <code>auto (5000 until learned) per day, reset at 00:00 UTC</code>), <code>scope</code> (the dimensions of <code>scope.by</code>), <code>description</code> and <code>source</code> (<code>kind</code>, <code>url</code>, <code>date</code>).</li>
 </ul>
 <p><code>tapyr provider show &lt;name&gt; --output json</code> prints the entry of one package, as an object of the same shape (the active package of that name).</p>
@@ -3498,7 +3592,7 @@ Example configuration: tapyr provider show meraki-dashboard --example
 </tr>
 <tr>
 <td><code>GET /api/v1/debug/jobs/{name}/last?instance=</code></td>
-<td>Last raw response pages (redacted, truncated to <code>settings.server.debug.maxBodyBytes</code>, default 1 MiB) and the samples produced. Only when <code>settings.server.debug.enabled</code></td>
+<td>Last raw response pages (redacted, truncated to <code>settings.server.debug.maxBodySize</code>, default 1 MiB) and the samples produced. Only when <code>settings.server.debug.enabled</code></td>
 </tr>
 <tr>
 <td><code>GET /api/v1/events</code></td>
@@ -3636,8 +3730,9 @@ Example configuration: tapyr provider show meraki-dashboard --example
 <h3 id="implementation-notes_1">Implementation notes<a class="headerlink" href="#implementation-notes_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Serving.</strong> The UI is served under <code>/ui/</code> (<code>/</code> redirects there) with <code>Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'</code> (the <code>CSP</code> constant of <code>internal/ui</code>), so that the browser itself refuses any external call; <code>settings.server.ui.enabled: false</code> removes it. Hashed assets are cached for a year, <code>index.html</code> is never cached. A binary built without the UI serves a page explaining <code>make ui</code>.</li>
+<li><strong>Timeouts.</strong> The server closes the connections that send their headers in more than 10 seconds and those idle for 2 minutes. Responses have no write timeout, which would cut the event stream.</li>
 <li><strong>Events.</strong> <code>GET /api/v1/events</code> is a Server-Sent Events stream of <code>run_finished</code> (job, instance, result, duration, samples, and the sentence of its problem when it did not succeed), <code>plan_changed</code>, <code>circuit_changed</code> (account, target, state) and <code>config_reloaded</code> (result, error), each <code>data</code> a JSON object with <code>time</code>. A comment line is sent every 15 seconds to keep proxies from closing the stream. Slow clients lose events rather than slowing the collector: the UI refetches what it shows on every event and polls every 15 seconds when the stream is down.</li>
-<li><strong>Debug.</strong> With <code>settings.server.debug.enabled</code>, the collector keeps, per job instance and in memory only, the pages of its last run (status, the <code>Content-Type</code> and <abbr title="Response headers in which an API announces its quota: its maximum, what is left, when it resets.">quota headers</abbr>, the body truncated to <code>maxBodyBytes</code>), the response that failed, and the samples it produced. Bodies go through the log redactor, so configured secrets and tokens never appear. Without it, the endpoint answers <code>404</code> with the code <code>debug_disabled</code>.</li>
+<li><strong>Debug.</strong> With <code>settings.server.debug.enabled</code>, the collector keeps, per job instance and in memory only, the pages of its last run (status, the <code>Content-Type</code> and <abbr title="Response headers in which an API announces its quota: its maximum, what is left, when it resets.">quota headers</abbr>, the body truncated to <code>maxBodySize</code>), the response that failed, and the samples it produced. Headers and bodies go through the log redactor, so configured secrets and tokens never appear. Without it, the endpoint answers <code>404</code> with the code <code>debug_disabled</code>.</li>
 <li><strong>Look.</strong> The colors, fonts and shapes follow tapyr.eu: background <code>#f2f8fb</code> / <code>#0b1824</code>, surface <code>#ffffff</code> / <code>#102335</code>, ink <code>#0f2a3f</code> / <code>#e4f1f7</code>, cyan <code>#3aa9d6</code> / <code>#5cc3ea</code>, sun <code>#ffc845</code> / <code>#ffd166</code>, red <code>#cc2f35</code> / <code>#ff7a7a</code>; Bricolage Grotesque for titles, JetBrains Mono for data. States always carry a word or an icon next to their color.</li>
 </ul>
 

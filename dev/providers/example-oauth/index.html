@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A vendor-neutral example of the oauth2_authorization_code auth type (ADR 0016), served by the built-in simulator: a consent once with tapyr auth login, then…">
+        <meta name="description" content="A vendor-neutral example of the oauth2AuthorizationCode auth type (ADR 0016), served by the built-in simulator: a consent once with tapyr auth login, then…">
       
       
         <meta name="author" content="Kentrow">
@@ -67,7 +67,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Tapyr docs">
   <meta property="og:title" content="example-oauth - Tapyr docs">
-  <meta property="og:description" content="A vendor-neutral example of the oauth2_authorization_code auth type (ADR 0016), served by the built-in simulator: a consent once with tapyr auth login, then…">
+  <meta property="og:description" content="A vendor-neutral example of the oauth2AuthorizationCode auth type (ADR 0016), served by the built-in simulator: a consent once with tapyr auth login, then…">
   <meta property="og:url" content="https://docs.tapyr.eu/dev/providers/example-oauth/">
   <meta property="og:image" content="https://docs.tapyr.eu/og.png">
   <meta property="og:image:width" content="1200">
@@ -390,6 +390,8 @@
       
         
           
+        
+      
         
       
         
@@ -1110,6 +1112,8 @@
       
         
       
+        
+      
     
     
     
@@ -1343,6 +1347,33 @@
     
   
   unifi-site-manager
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  github
 
     
   </span>
@@ -2408,6 +2439,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -2911,6 +2946,60 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0018-engine-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0018 - Remaining engine gaps: rate limiting recognized by an expression, quota sync from expressions later, no new window
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0019-config-v1beta1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0019 - Configuration format tapyr/v1beta1: eight breaking changes, templates listed in the account, a migration that keeps the comments
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -3056,7 +3145,7 @@
 
 
 <h1 id="example-oauth">example-oauth<a class="headerlink" href="#example-oauth" title="Permanent link">&para;</a></h1>
-<p>A vendor-neutral example of the <code>oauth2_authorization_code</code> auth type (<a href="../../adr/0016-oauth2-authorization-code/">ADR 0016</a>), served by the built-in simulator: a consent once with <code>tapyr auth login</code>, then access tokens renewed and refresh tokens rotated by Tapyr. It is the reference for packages of APIs that use the OAuth 2.0 authorization code flow, and the package of the end-to-end test of that flow.</p>
+<p>A vendor-neutral example of the <code>oauth2AuthorizationCode</code> auth type (<a href="../../adr/0016-oauth2-authorization-code/">ADR 0016</a>), served by the built-in simulator: a consent once with <code>tapyr auth login</code>, then access tokens renewed and refresh tokens rotated by Tapyr. It is the reference for packages of APIs that use the OAuth 2.0 authorization code flow, and the package of the end-to-end test of that flow.</p>
 <p><strong>Validation status</strong>: simulator only, by design. All fixture data is synthetic.</p>
 <h2 id="coverage">Coverage<a class="headerlink" href="#coverage" title="Permanent link">&para;</a></h2>
 <table>
