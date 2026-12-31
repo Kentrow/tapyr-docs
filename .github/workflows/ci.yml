@@ -55,7 +55,7 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-      - run: pip install -r requirements.txt
+      - run: pip install --require-hashes -r requirements.txt
       - name: Tool tests
         run: python -m unittest discover -s tools -v
       - name: Export main and build without warnings
@@ -118,7 +118,7 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-      - run: pip install -r requirements.txt
+      - run: pip install --require-hashes -r requirements.txt
       - name: Export the tag and build without warnings
         env:
           REF: ${{ matrix.build.ref }}
