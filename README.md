@@ -15,7 +15,7 @@ Needs Python 3.11 or later, Go (the version of Tapyr's `go.mod`) and Git.
 
 ```sh
 python -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
+pip install --require-hashes -r requirements.txt
 git clone https://github.com/Kentrow/tapyr.git tapyr
 
 python tools/site_tool.py prepare --tapyr tapyr --ref main --version dev --out build
