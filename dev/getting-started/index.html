@@ -3173,7 +3173,7 @@
 <div class="highlight"><pre><span></span><code>tapyr<span class="w"> </span>sim<span class="w"> </span>--provider<span class="w"> </span>example-sim
 </code></pre></div>
 <p>In another terminal, create a directory and a file <code>config.yaml</code> in it:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tapyr/v1alpha1</span>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tapyr/v1beta1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Account</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">demo</span>
@@ -3184,7 +3184,7 @@
 <span class="w">  </span><span class="nt">labels</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">environment</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lab</span>
 <span class="nn">---</span>
-<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tapyr/v1alpha1</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tapyr/v1beta1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Job</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">devices</span>
@@ -3194,7 +3194,7 @@
 <span class="w">  </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1m</span>
 <span class="w">  </span><span class="nt">priority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">critical</span>
 <span class="nn">---</span>
-<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tapyr/v1alpha1</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tapyr/v1beta1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Job</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">network-devices</span>
@@ -3202,7 +3202,7 @@
 <span class="w">  </span><span class="nt">account</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">demo</span>
 <span class="w">  </span><span class="nt">template</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">example-sim-network-devices</span>
 <span class="nn">---</span>
-<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tapyr/v1alpha1</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tapyr/v1beta1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Output</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">prometheus</span>
@@ -3251,7 +3251,7 @@
 <span class="go">  4,500.</span>
 <span class="go">  Raise the interval of devices from 1m to 2m, or lower its priority to high so that Tapyr can slow</span>
 <span class="go">  it down.</span>
-<span class="go">  How to fix: https://docs.tapyr.eu/0.8/troubleshooting/#quota-problems</span>
+<span class="go">  How to fix: https://docs.tapyr.eu/0.10/troubleshooting/#quota-problems</span>
 </code></pre></div>
 <p>Read it from the top. The daily quota is 5000 calls; 500 are kept for retries, which leaves 4500 available. Listing 5 devices takes 3 pages, so polling them every minute costs 4320 calls a day, 4536 with the 5% the planner adds for retries: more than what is available on its own. The planner slowed every other job down 12 times, the most it allows, and it is still not enough. A critical job is never slowed down, so the plan does not fit, and <code>tapyr plan</code> exits with code 3: a CI would have caught it before deployment. The conclusion says what to change. You declared two jobs, and <code>network-devices</code> runs once per network of every site: Tapyr adds the two jobs that list the sites and the networks, at priority <code>low</code>. The series of the output are unknown until the jobs have run once.</p>
 <p>Poll the devices every 2 minutes instead (<code>interval: 2m</code> in <code>config.yaml</code>) and plan again:</p>
@@ -3315,7 +3315,7 @@ level=INFO msg="configuration reloaded" component=run instances=10 discovered_in
 <h2 id="7-next-steps">7. Next steps<a class="headerlink" href="#7-next-steps" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>A real provider.</strong> <a href="../configure-accounts/">Configure your accounts</a> takes you from this guide to your own account. Pick a package among the <a href="../providers/#built-in-packages">providers</a>: its README lists the credentials it needs (read-only keys are enough, Tapyr never writes), what it collects and its limits.</li>
-<li><strong>A time series database.</strong> Scrape <code>/metrics</code> with Prometheus, or push with a <code>remote_write</code> or <code>otlp</code> output: see <a href="../outputs/">Outputs</a>.</li>
+<li><strong>A time series database.</strong> Scrape <code>/metrics</code> with Prometheus, or push with a <code>remoteWrite</code> or <code>otlp</code> output: see <a href="../outputs/">Outputs</a>.</li>
 <li><strong>Dashboards and alerts.</strong> Every package ships a Grafana dashboard, and Tapyr ships one of its own with <a href="../alerts/">alert rules</a>.</li>
 <li><strong>Deploy.</strong> <a href="../install/">Install</a> covers the image, systemd and Kubernetes; <a href="../operations/">Operations</a> covers the state store, reloads, monitoring and security.</li>
 <li><strong>Every field.</strong> The <a href="../reference/">configuration reference</a>.</li>

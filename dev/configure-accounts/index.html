@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Getting started runs Tapyr against a simulator. This guide takes you to your own account: the credentials, the account, its jobs, an output, then the checks…">
+        <meta name="description" content="Getting started runs Tapyr against a simulator. This guide takes you to your own account: the credentials, the account and what it collects, an output, then…">
       
       
         <meta name="author" content="Kentrow">
@@ -67,7 +67,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Tapyr docs">
   <meta property="og:title" content="Configure your accounts - Tapyr docs">
-  <meta property="og:description" content="Getting started runs Tapyr against a simulator. This guide takes you to your own account: the credentials, the account, its jobs, an output, then the checks…">
+  <meta property="og:description" content="Getting started runs Tapyr against a simulator. This guide takes you to your own account: the credentials, the account and what it collects, an output, then…">
   <meta property="og:url" content="https://docs.tapyr.eu/dev/configure-accounts/">
   <meta property="og:image" content="https://docs.tapyr.eu/og.png">
   <meta property="og:image:width" content="1200">
@@ -3152,7 +3152,7 @@
 
 
 <h1 id="configure-your-accounts">Configure your accounts<a class="headerlink" href="#configure-your-accounts" title="Permanent link">&para;</a></h1>
-<p><a href="../getting-started/">Getting started</a> runs Tapyr against a simulator. This guide takes you to your own account: the credentials, the account, its jobs, an output, then the checks before the first request. The example uses Cisco Meraki; every provider works the same way, and its README gives what differs.</p>
+<p><a href="../getting-started/">Getting started</a> runs Tapyr against a simulator. This guide takes you to your own account: the credentials, the account and what it collects, an output, then the checks before the first request. The example uses Cisco Meraki; every provider works the same way, and its README gives what differs.</p>
 <h2 id="1-pick-a-provider-package">1. Pick a provider package<a class="headerlink" href="#1-pick-a-provider-package" title="Permanent link">&para;</a></h2>
 <p><code>tapyr provider list</code> lists the packages Tapyr knows, and <a href="../providers/">Providers</a> has them all with their validation status. <code>tapyr provider show &lt;name&gt;</code> describes one: its secrets and params with what they are, its templates with their interval and metrics, its limits with their sources; <code>tapyr provider show &lt;name&gt; --example</code> prints its example configuration, ready to copy. The README of a package says more:</p>
 <ul>
@@ -3167,14 +3167,14 @@
 </code></pre></div>
 <p>With systemd, put the variables in the environment file of the unit (<a href="../examples/systemd/">systemd</a>); on Kubernetes, in a Secret (<a href="../examples/kubernetes/">Kubernetes</a>). The logs, the status API and the web UI never show a secret: Tapyr redacts their values everywhere.</p>
 <h3 id="accounts-that-need-a-consent-in-a-browser">Accounts that need a consent in a browser<a class="headerlink" href="#accounts-that-need-a-consent-in-a-browser" title="Permanent link">&para;</a></h3>
-<p>Some APIs (the <code>oauth2_authorization_code</code> auth type, <a href="../adr/0016-oauth2-authorization-code/">ADR 0016</a>) only give a refresh token after a person accepts in a browser. Run the consent once with <code>tapyr auth login</code>, anywhere (your laptop is fine), with the configuration and the client id and secret of the account:</p>
+<p>Some APIs (the <code>oauth2AuthorizationCode</code> auth type, <a href="../adr/0016-oauth2-authorization-code/">ADR 0016</a>) only give a refresh token after a person accepts in a browser. Run the consent once with <code>tapyr auth login</code>, anywhere (your laptop is fine), with the configuration and the client id and secret of the account:</p>
 <div class="highlight"><pre><span></span><code>tapyr<span class="w"> </span>auth<span class="w"> </span>login<span class="w"> </span>my-account<span class="w"> </span>--config<span class="w"> </span>config.yaml<span class="w"> </span>--secret-file<span class="w"> </span>./my-account-refresh-token
 </code></pre></div>
 <p>It prints a URL: open it in any browser, accept, and paste back the address the browser was sent to (the page itself may fail to load). <code>--listen</code> serves that address on the machine that runs the command instead, when the redirect URL of the package is on <code>127.0.0.1</code>; <code>--device</code> asks for a code to enter on a page, for packages whose API offers it. The refresh token goes to the file (mode 0600), never to the screen. Give it to the account like any secret (<code>refreshToken: { file: ... }</code>, an environment variable or a Kubernetes Secret), then reload Tapyr.</p>
 <p><code>tapyr run</code> then renews the tokens by itself and keeps the latest pair in its state store (sealed with <code>TAPYR_STATE_KEY</code>): the file goes stale after the first renewal when the API rotates its refresh tokens, and that is expected. Run <code>tapyr auth login</code> again only when Tapyr says so (the status API, <code>/readyz</code> and <code>tapyr_auth_reauth_required</code> name the account), for example after the access was revoked, or when the state store was lost.</p>
 <h2 id="3-write-the-configuration">3. Write the configuration<a class="headerlink" href="#3-write-the-configuration" title="Permanent link">&para;</a></h2>
 <p>One file or several, in one directory: Tapyr reads every <code>.yaml</code> and <code>.yml</code> file of the paths given to <code>--config</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tapyr/v1alpha1</span>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tapyr/v1beta1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Account</span>
 <span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">campus</span><span class="w"> </span><span class="p p-Indicator">}</span>
 <span class="nt">spec</span><span class="p">:</span>
@@ -3182,11 +3182,12 @@
 <span class="w">  </span><span class="nt">secrets</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">apiKey</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> env</span><span class="p">:</span><span class="w"> </span><span class="nv">TAPYR_MERAKI_API_KEY</span><span class="w"> </span><span class="p p-Indicator">}</span>
 <span class="w">  </span><span class="nt">labels</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> site</span><span class="p">:</span><span class="w"> </span><span class="nv">campus</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">templates</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">meraki-wireless-client-counts</span><span class="p p-Indicator">]</span>
 <span class="w">  </span><span class="c1"># The per-organization rate is shared with the other applications of the</span>
 <span class="w">  </span><span class="c1"># organizations: leave them half of it.</span>
-<span class="w">  </span><span class="nt">budget</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> share</span><span class="p">:</span><span class="w"> </span><span class="nv">0.5</span><span class="p p-Indicator">,</span><span class="nt"> scaleRates</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">budget</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> share</span><span class="p">:</span><span class="w"> </span><span class="nv">50%</span><span class="p p-Indicator">,</span><span class="nt"> scaleRates</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="w"> </span><span class="p p-Indicator">}</span>
 <span class="nn">---</span>
-<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tapyr/v1alpha1</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tapyr/v1beta1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Job</span>
 <span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">device-availabilities</span><span class="w"> </span><span class="p p-Indicator">}</span>
 <span class="nt">spec</span><span class="p">:</span>
@@ -3194,17 +3195,12 @@
 <span class="w">  </span><span class="nt">template</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">meraki-device-availabilities</span>
 <span class="w">  </span><span class="nt">priority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">critical</span>
 <span class="nn">---</span>
-<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tapyr/v1alpha1</span>
-<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Job</span>
-<span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">wireless-clients</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<span class="nt">spec</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> account</span><span class="p">:</span><span class="w"> </span><span class="nv">campus</span><span class="p p-Indicator">,</span><span class="nt"> template</span><span class="p">:</span><span class="w"> </span><span class="nv">meraki-wireless-client-counts</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<span class="nn">---</span>
-<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tapyr/v1alpha1</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tapyr/v1beta1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Output</span>
 <span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">prometheus</span><span class="w"> </span><span class="p p-Indicator">}</span>
 <span class="nt">spec</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">prometheus</span><span class="w"> </span><span class="p p-Indicator">}</span>
 <span class="nn">---</span>
-<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tapyr/v1alpha1</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tapyr/v1beta1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Settings</span>
 <span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">settings</span><span class="w"> </span><span class="p p-Indicator">}</span>
 <span class="nt">spec</span><span class="p">:</span>
@@ -3212,7 +3208,7 @@
 </code></pre></div>
 <ul>
 <li><strong>The account</strong> names the provider, its secrets and its params. Its labels are added to every sample. An account with several regional or physical endpoints declares them as <code>targets</code> (<a href="../concepts/">Concepts</a>).</li>
-<li><strong>The jobs</strong> each use a template of the package, at its default interval unless you set <code>interval</code>. Discovery is implicit: the jobs above need the list of organizations, and Tapyr runs it for them. The <code>priority</code> decides who slows down first when a quota is short (<code>low</code>, <code>normal</code>, <code>high</code>); a <code>critical</code> job is never slowed down.</li>
+<li><strong>The templates</strong> listed in the account are collected with their default interval and priority. Write a <code>Job</code> for a template to change something, such as its <code>interval</code>, or its <code>priority</code> as above. Discovery is implicit: the jobs above need the list of organizations, and Tapyr runs it for them. The <code>priority</code> decides who slows down first when a quota is short (<code>low</code>, <code>normal</code>, <code>high</code>); a <code>critical</code> job is never slowed down.</li>
 <li><strong>The output</strong> serves the samples on <code>/metrics</code> for Prometheus to scrape. <a href="../outputs/">Outputs</a> covers remote write and OTLP, and how to send an output less.</li>
 <li><strong>The settings</strong> are optional. The state store keeps what Tapyr already spent of the quotas across restarts: put it on persistent storage. In a container, also set <code>server: { listen: "0.0.0.0:9790" }</code>.</li>
 </ul>

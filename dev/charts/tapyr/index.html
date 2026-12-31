@@ -3104,23 +3104,19 @@
 <p>Tapyr on Kubernetes with Helm: one replica, non-root, a read-only root file system, probes on <code>/readyz</code> and <code>/healthz</code>, the state store on a volume, and the configuration as a ConfigMap whose changes roll the pod out.</p>
 <h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Write your values: the accounts, jobs and output in <code>config</code> (the README of each <a href="../../providers/#built-in-packages">provider package</a> has an example).</li>
+<li>Write your values: the accounts, with the templates to collect, and an output in <code>config</code> (the README of each <a href="../../providers/#built-in-packages">provider package</a> has an example).</li>
 </ol>
 <div class="highlight"><pre><span></span><code><span class="nt">existingSecret</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tapyr</span>
 <span class="nt">config</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
-<span class="w">  </span><span class="no">apiVersion: tapyr/v1alpha1</span>
+<span class="w">  </span><span class="no">apiVersion: tapyr/v1beta1</span>
 <span class="w">  </span><span class="no">kind: Account</span>
 <span class="w">  </span><span class="no">metadata: { name: campus }</span>
 <span class="w">  </span><span class="no">spec:</span>
 <span class="w">    </span><span class="no">provider: meraki-dashboard</span>
 <span class="w">    </span><span class="no">secrets: { apiKey: { env: TAPYR_MERAKI_API_KEY } }</span>
+<span class="w">    </span><span class="no">templates: [meraki-device-availabilities]</span>
 <span class="w">  </span><span class="no">---</span>
-<span class="w">  </span><span class="no">apiVersion: tapyr/v1alpha1</span>
-<span class="w">  </span><span class="no">kind: Job</span>
-<span class="w">  </span><span class="no">metadata: { name: device-availabilities }</span>
-<span class="w">  </span><span class="no">spec: { account: campus, template: meraki-device-availabilities }</span>
-<span class="w">  </span><span class="no">---</span>
-<span class="w">  </span><span class="no">apiVersion: tapyr/v1alpha1</span>
+<span class="w">  </span><span class="no">apiVersion: tapyr/v1beta1</span>
 <span class="w">  </span><span class="no">kind: Output</span>
 <span class="w">  </span><span class="no">metadata: { name: prom }</span>
 <span class="w">  </span><span class="no">spec: { type: prometheus }</span>
