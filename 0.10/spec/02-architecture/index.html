@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -16,6 +18,7 @@
       
       
       
+      
         <link rel="prev" href="../01-vision-and-scope/">
       
       
@@ -26,7 +29,7 @@
       
       
       <link rel="icon" href="../../tapyr-theme/images/favicon.svg">
-      <meta name="generator" content="zensical-0.1.2">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -37,12 +40,13 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.ebb7f775.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
         
         <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -57,7 +61,7 @@
     
       <link rel="stylesheet" href="../../tapyr-theme/stylesheets/tapyr.css">
     
-    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -311,6 +315,8 @@
   
     
       
+      
+        
       
         
       
@@ -698,6 +704,8 @@
       
         
       
+        
+      
     
     
     
@@ -811,6 +819,33 @@
     
   
   Operations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compatibility
 
     
   </span>
@@ -2645,6 +2680,8 @@
       
         
       
+        
+      
     
     
     
@@ -3205,6 +3242,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0020-compatibility-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0020 - Compatibility from 1.0: what 1.x guarantees, removals in 2.0 only, a rollback to the previous minor version
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -3710,7 +3774,7 @@
 <li>One goroutine pool for collection, bounded globally (<code>settings.collection.maxConcurrentRequests</code>) and further bounded by concurrency limits from providers.</li>
 <li>Each output has its own sender goroutines and queue.</li>
 <li>The budget engine is safe for concurrent use; reservations across multiple limits are atomic: every limit is acquired under the engine lock (no partial acquisition, no deadlock; see <code>04-budget-engine.md</code>).</li>
-<li>Graceful shutdown: stop scheduling, wait for in-flight runs up to a timeout, flush outputs up to a timeout, flush state, exit.</li>
+<li>Graceful shutdown: stop scheduling, wait for in-flight runs up to a timeout, flush the state, flush the outputs up to a timeout, flush the state again, exit. The state comes first: a backend that does not answer takes the whole timeout.</li>
 </ul>
 <h2 id="repository-layout">Repository layout<a class="headerlink" href="#repository-layout" title="Permanent link">&para;</a></h2>
 <p><code>cmd/tapyr</code> holds the CLI and wires the dependencies: the commands parse their flags, load and compile the configuration, and <code>tapyr run</code> hands the state store, the logger, the secrets and the auth plugins to <code>internal/collector</code>, which runs the collection.</p>
@@ -3984,7 +4048,8 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.sections","navigation.top","navigation.footer","navigation.indexes","search.highlight","content.action.edit","content.code.copy","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"default":"latest","provider":"mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.3cb411a8.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
       
     
   </body>

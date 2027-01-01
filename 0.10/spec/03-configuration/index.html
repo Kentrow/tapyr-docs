@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -16,6 +18,7 @@
       
       
       
+      
         <link rel="prev" href="../02-architecture/">
       
       
@@ -26,7 +29,7 @@
       
       
       <link rel="icon" href="../../tapyr-theme/images/favicon.svg">
-      <meta name="generator" content="zensical-0.1.2">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -37,12 +40,13 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.ebb7f775.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
         
         <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -57,7 +61,7 @@
     
       <link rel="stylesheet" href="../../tapyr-theme/stylesheets/tapyr.css">
     
-    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -311,6 +315,8 @@
   
     
       
+      
+        
       
         
       
@@ -698,6 +704,8 @@
       
         
       
+        
+      
     
     
     
@@ -811,6 +819,33 @@
     
   
   Operations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compatibility
 
     
   </span>
@@ -2585,6 +2620,8 @@
       
         
       
+        
+      
     
     
     
@@ -3133,6 +3170,33 @@
     
   
   ADR 0019 - Configuration format tapyr/v1beta1: eight breaking changes, templates listed in the account, a migration that keeps the comments
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0020-compatibility-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0020 - Compatibility from 1.0: what 1.x guarantees, removals in 2.0 only, a rollback to the previous minor version
 
     
   </span>
@@ -3931,12 +3995,12 @@
 └── README.md              # coverage, auth setup, limits with sources, validation status, caveats
 </code></pre></div>
 <ul>
-<li><code>metadata.version</code> is semver. Breaking changes to metric names or labels bump the major version.</li>
+<li><code>metadata.version</code> is semver. Breaking changes to metric names or labels bump the major version. For a built-in package, <a href="../../compatibility/#collected-metrics">Compatibility</a> says when one is allowed.</li>
 <li>Built-in packages are embedded in the binary. User packages from <code>providerPaths</code> override built-ins with the same name (with a warning).</li>
 <li>Precedence, highest first: <code>Provider</code> documents written directly in the configuration paths, then packages from <code>providerPaths</code> (in order), then built-in packages. A package that is overridden is dropped entirely, its job templates included. Every override is reported as a warning by <code>validate</code> and <code>run</code>.</li>
 <li>Each <code>providerPaths</code> entry is either a package directory (it contains <code>provider.yaml</code>) or a directory of packages (each subdirectory containing a <code>provider.yaml</code> is a package).</li>
 <li>In a package, <code>provider.yaml</code> holds exactly one <code>Provider</code>, <code>templates/*.yaml</code> hold only <code>JobTemplate</code> documents whose <code>spec.provider</code> is the package name, and <code>sim/sim.yaml</code> holds at most one <code>Simulation</code>. The package directory name must equal the provider name.</li>
-<li><code>tapyr provider lint &lt;dir&gt;</code> validates a package and runs its contract test (see <a href="../08-simulator/#contract-tests"><code>08-simulator.md</code></a>). With <code>--catalog</code>, it also requires the catalog metadata: a <code>displayName</code>, at least one category of <a href="https://github.com/Kentrow/tapyr/blob/v0.10.0/providers/categories.yaml"><code>providers/categories.yaml</code></a>, at least one maintainer, a <code>tier</code>, a <code>validation</code> (with its <code>date</code> and <code>platformVersion</code> when its status is <code>real-platform</code>), and a <code>source</code> on every limit (with its <code>url</code> for <code>vendor-docs</code>, its <code>date</code> for <code>measured</code>); dates must exist. The CI runs it on the built-in packages.</li>
+<li><code>tapyr provider lint &lt;dir&gt;</code> validates a package and runs its contract test (see <a href="../08-simulator/#contract-tests"><code>08-simulator.md</code></a>). With <code>--catalog</code>, it also requires the catalog metadata: a <code>displayName</code>, at least one category of <a href="https://github.com/Kentrow/tapyr/blob/v0.10.2/providers/categories.yaml"><code>providers/categories.yaml</code></a>, at least one maintainer, a <code>tier</code>, a <code>validation</code> (with its <code>date</code> and <code>platformVersion</code> when its status is <code>real-platform</code>), and a <code>source</code> on every limit (with its <code>url</code> for <code>vendor-docs</code>, its <code>date</code> for <code>measured</code>); dates must exist. The CI runs it on the built-in packages.</li>
 </ul>
 <h2 id="format-tapyrv1beta1">Format <code>tapyr/v1beta1</code><a class="headerlink" href="#format-tapyrv1beta1" title="Permanent link">&para;</a></h2>
 <p>Decided in <a href="../../adr/0019-config-v1beta1/">ADR 0019</a>, read from v0.10 on. This section says what changed since <code>tapyr/v1alpha1</code>; a field that is not listed here did not.</p>
@@ -4198,7 +4262,8 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.sections","navigation.top","navigation.footer","navigation.indexes","search.highlight","content.action.edit","content.code.copy","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"default":"latest","provider":"mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.3cb411a8.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
       
     
   </body>

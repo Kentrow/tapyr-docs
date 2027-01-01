@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -16,6 +18,7 @@
       
       
       
+      
         <link rel="prev" href="../0017-request-cost/">
       
       
@@ -26,7 +29,7 @@
       
       
       <link rel="icon" href="../../tapyr-theme/images/favicon.svg">
-      <meta name="generator" content="zensical-0.1.2">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -37,12 +40,13 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.ebb7f775.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
         
         <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -57,7 +61,7 @@
     
       <link rel="stylesheet" href="../../tapyr-theme/stylesheets/tapyr.css">
     
-    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -311,6 +315,8 @@
   
     
       
+      
+        
       
         
       
@@ -698,6 +704,8 @@
       
         
       
+        
+      
     
     
     
@@ -811,6 +819,33 @@
     
   
   Operations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compatibility
 
     
   </span>
@@ -2330,6 +2365,8 @@
       
         
       
+        
+      
     
     
     
@@ -2981,6 +3018,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0020-compatibility-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0020 - Compatibility from 1.0: what 1.x guarantees, removals in 2.0 only, a rollback to the previous minor version
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -3109,7 +3173,7 @@
 <li>Date: 2026-12-26</li>
 </ul>
 <h2 id="context">Context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h2>
-<p>The <a href="../../provider-ideas/#engine-gaps">engine gaps</a> listed three mechanisms next to the request cost (<a href="../0017-request-cost/">ADR 0017</a>): quota windows aligned on any duration, quota sync from expressions, and rate limiting signaled other than by a status. The <a href="https://github.com/Kentrow/tapyr/blob/v0.10.0/docs/roadmap.md">roadmap</a> asked for a decision on each before the configuration format is frozen. They were checked against the engine and the documentation of the APIs in December 2026.</p>
+<p>The <a href="../../provider-ideas/#engine-gaps">engine gaps</a> listed three mechanisms next to the request cost (<a href="../0017-request-cost/">ADR 0017</a>): quota windows aligned on any duration, quota sync from expressions, and rate limiting signaled other than by a status. The <a href="https://github.com/Kentrow/tapyr/blob/v0.10.2/docs/roadmap.md">roadmap</a> asked for a decision on each before the configuration format is frozen. They were checked against the engine and the documentation of the APIs in December 2026.</p>
 <p><strong>Windows of any duration.</strong> A fixed window is a calendar period, but a rolling window takes any duration from one minute. A client that never exceeds 100 requests over any 15 minutes does not exceed them between :00 and :15 either. Against a simulated API with windows aligned on :00, :15, :30 and :45, 328,872 requests of <code>critical</code> jobs over 40 random days got no refusal. The cost shows after a burst that empties the quota just before a reset: the rolling window waits for the burst to age, up to one window more than the API asks.</p>
 <p><strong>Quota sync.</strong> The engine reads one number per header. Cloudflare sends <code>Ratelimit: "default";r=50;t=30</code> (the IETF draft), OpenAI a reset such as <code>6m0s</code>, Claude a reset as a timestamp. These are ignored like a missing header: Tapyr still counts its own requests, and only misses the other clients of the same quota.</p>
 <p><strong>Rate limiting.</strong> <code>errors.rateLimited.statuses</code> takes any status, a 204 included, so an API with a dedicated status is not a gap. An API that reuses a status is one:</p>
@@ -3315,7 +3379,8 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.sections","navigation.top","navigation.footer","navigation.indexes","search.highlight","content.action.edit","content.code.copy","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"default":"latest","provider":"mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.3cb411a8.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
       
     
   </body>

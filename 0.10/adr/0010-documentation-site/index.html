@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -16,6 +18,7 @@
       
       
       
+      
         <link rel="prev" href="../0009-window-values-as-gauges/">
       
       
@@ -26,7 +29,7 @@
       
       
       <link rel="icon" href="../../tapyr-theme/images/favicon.svg">
-      <meta name="generator" content="zensical-0.1.2">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -37,12 +40,13 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.ebb7f775.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
         
         <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -57,7 +61,7 @@
     
       <link rel="stylesheet" href="../../tapyr-theme/stylesheets/tapyr.css">
     
-    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -311,6 +315,8 @@
   
     
       
+      
+        
       
         
       
@@ -698,6 +704,8 @@
       
         
       
+        
+      
     
     
     
@@ -811,6 +819,33 @@
     
   
   Operations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compatibility
 
     
   </span>
@@ -2330,6 +2365,8 @@
       
         
       
+        
+      
     
     
     
@@ -2981,6 +3018,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0020-compatibility-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0020 - Compatibility from 1.0: what 1.x guarantees, removals in 2.0 only, a rollback to the previous minor version
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -3110,12 +3174,12 @@
 </ul>
 <h2 id="context">Context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h2>
 <p>The documentation is Markdown in this repository (<code>docs/</code>, the provider and example READMEs) and is read on GitHub. A documentation site is easier to read, search and link, and lets a user read the documentation of the version they run. The static documentation website was out of scope of v0.1.0 (<a href="../../spec/01-vision-and-scope/"><code>01-vision-and-scope.md</code></a>); issue <a href="https://github.com/Kentrow/tapyr/issues/7">#7</a> is the agreement it asks for.</p>
-<p>The documentation describes behavior: a pull request that changes behavior updates the spec, the examples or the provider README in the same commit (definition of done in <a href="https://github.com/Kentrow/tapyr/blob/v0.10.0/AGENTS.md"><code>AGENTS.md</code></a>). Whatever we build must keep that.</p>
+<p>The documentation describes behavior: a pull request that changes behavior updates the spec, the examples or the provider README in the same commit (definition of done in <a href="https://github.com/Kentrow/tapyr/blob/v0.10.2/AGENTS.md"><code>AGENTS.md</code></a>). Whatever we build must keep that.</p>
 <h2 id="decision">Decision<a class="headerlink" href="#decision" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Content stays in this repository.</strong> Every page is written here, reviewed with the code it describes, and frozen by each release tag. Pages keep working on GitHub: links are relative, between files of the repository.</li>
 <li><strong>The site is built in a dedicated repository.</strong> It holds the engine (<a href="https://zensical.org">Zensical</a>, by the Material for MkDocs team): configuration, theme, home page, build and deployment to <strong>docs.tapyr.eu</strong>. It never edits the content: a fix to a page is a pull request here.</li>
-<li><strong>The manifest <a href="https://github.com/Kentrow/tapyr/blob/v0.10.0/docs/site.yml"><code>docs/site.yml</code></a></strong> lists the published pages and their order. A page added here appears on the site without a change in the site repository. Every Markdown file of the source directories it names is either published or listed as unpublished, so a new page cannot be forgotten.</li>
+<li><strong>The manifest <a href="https://github.com/Kentrow/tapyr/blob/v0.10.2/docs/site.yml"><code>docs/site.yml</code></a></strong> lists the published pages and their order. A page added here appears on the site without a change in the site repository. Every Markdown file of the source directories it names is either published or listed as unpublished, so a new page cannot be forgotten.</li>
 <li><strong>The contract is a tool of this repository</strong>, <code>internal/tools/docsite</code>:</li>
 <li><code>check</code> validates the manifest and every relative link of the Markdown files of the repository, anchors included (part of <code>make lint</code>);</li>
 <li><code>export -ref &lt;tag&gt; -out &lt;dir&gt; -index &lt;file&gt;</code> writes the pages at their site paths, with links rewritten: to the site page when the target is published, to the file on GitHub at that ref otherwise; images are copied. The index file holds the navigation, in the <code>nav</code> format of <code>mkdocs.yml</code>, and the source file of every page for the "edit this page" links.</li>
@@ -3268,7 +3332,8 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.sections","navigation.top","navigation.footer","navigation.indexes","search.highlight","content.action.edit","content.code.copy","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"default":"latest","provider":"mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.3cb411a8.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
       
     
   </body>
