@@ -61,10 +61,16 @@
         <loc>https://docs.tapyr.eu/dev/adr/0019-config-v1beta1/</loc>
       </url>
       <url>
+        <loc>https://docs.tapyr.eu/dev/adr/0020-compatibility-policy/</loc>
+      </url>
+      <url>
         <loc>https://docs.tapyr.eu/dev/alerts/</loc>
       </url>
       <url>
         <loc>https://docs.tapyr.eu/dev/charts/tapyr/</loc>
+      </url>
+      <url>
+        <loc>https://docs.tapyr.eu/dev/compatibility/</loc>
       </url>
       <url>
         <loc>https://docs.tapyr.eu/dev/concepts/</loc>

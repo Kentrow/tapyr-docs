@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -16,17 +18,18 @@
       
       
       
+      
         <link rel="prev" href="../outputs/">
       
       
-        <link rel="next" href="../alerts/">
+        <link rel="next" href="../compatibility/">
       
       
         
       
       
       <link rel="icon" href="../tapyr-theme/images/favicon.svg">
-      <meta name="generator" content="zensical-0.1.2">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -37,12 +40,13 @@
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/modern/main.ebb7f775.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
         
         <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -57,7 +61,7 @@
     
       <link rel="stylesheet" href="../tapyr-theme/stylesheets/tapyr.css">
     
-    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -315,6 +319,8 @@
   
     
       
+      
+        
       
         
       
@@ -702,6 +708,8 @@
       
         
       
+        
+      
     
     
     
@@ -977,6 +985,33 @@
   
 </nav>
       
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compatibility
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2482,6 +2517,8 @@
       
         
       
+        
+      
     
     
     
@@ -3039,6 +3076,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0020-compatibility-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ADR 0020 - Compatibility from 1.0: what 1.x guarantees, removals in 2.0 only, a rollback to the previous minor version
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -3310,14 +3374,14 @@ tapyr<span class="w"> </span>plan<span class="w"> </span>--config<span class="w"
 <li><strong>Debug endpoint.</strong> <code>settings.server.debug.enabled</code> keeps the last raw responses of every job, redacted and truncated to 1 MiB, for the Live debug page and <code>/api/v1/debug/...</code>. It helps writing and fixing mappings; turn it off when you do not need it, since the payloads describe your devices.</li>
 </ul>
 <h2 id="upgrading">Upgrading<a class="headerlink" href="#upgrading" title="Permanent link">&para;</a></h2>
-<p>Releases follow <a href="https://semver.org/">Semantic Versioning</a>. Before 1.0, a minor version (0.2.0) may change the configuration format, with a new <code>apiVersion</code> and the migration in the <a href="https://github.com/Kentrow/tapyr/blob/main/CHANGELOG.md">changelog</a>; a patch version (0.1.1) never does. To upgrade:</p>
+<p>Releases follow <a href="https://semver.org/">Semantic Versioning</a>. Before 1.0, a minor version (0.2.0) may change the configuration format, with a new <code>apiVersion</code> and the migration in the <a href="https://github.com/Kentrow/tapyr/blob/main/CHANGELOG.md">changelog</a>; a patch version (0.1.1) never does. <a href="../compatibility/">Compatibility</a> says what 1.x will guarantee, and how to go back to the version before. To upgrade:</p>
 <ol>
 <li>Read the changelog between your version and the new one.</li>
 <li>Run <code>tapyr validate</code> and <code>tapyr plan</code> of the new version on your configuration. Files in the previous format keep working, with a warning that names them.</li>
 <li>Replace the binary or the image tag, keep the state store, restart.</li>
 <li>Convert the files in the previous format: <code>tapyr migrate &lt;path&gt;</code> shows the changes, <code>--write</code> applies them, comments kept. Do it last, since the version you come from cannot read the new format if you go back to it.</li>
 </ol>
-<p>Pin the image to a version (<code>ghcr.io/kentrow/tapyr:0.10.0</code>, or <code>0.10</code> for the patches of a minor version) rather than <code>latest</code>, and <a href="../install/#verify-the-signatures">verify its signature</a>.</p>
+<p>Pin the image to a version (<code>ghcr.io/kentrow/tapyr:0.10.2</code>, or <code>0.10</code> for the patches of a minor version) rather than <code>latest</code>, and <a href="../install/#verify-the-signatures">verify its signature</a>.</p>
 <h2 id="capacity">Capacity<a class="headerlink" href="#capacity" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Outputs.</strong> Each push output has a queue of <code>capacity</code> samples. Size it for the backend outage you want to ride out: samples per minute across your jobs, times the minutes (see <a href="../outputs/#sizing-the-queue">Sizing the queue</a>).</li>
@@ -3378,13 +3442,13 @@ tapyr<span class="w"> </span>plan<span class="w"> </span>--config<span class="w"
         
         
           
-          <a href="../alerts/" class="md-footer__link md-footer__link--next" aria-label="Next: Alerts">
+          <a href="../compatibility/" class="md-footer__link md-footer__link--next" aria-label="Next: Compatibility">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Alerts
+                Compatibility
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -3453,7 +3517,8 @@ tapyr<span class="w"> </span>plan<span class="w"> </span>--config<span class="w"
       <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.tabs","navigation.sections","navigation.top","navigation.footer","navigation.indexes","search.highlight","content.action.edit","content.code.copy","content.tooltips","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"default":"latest","provider":"mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.3cb411a8.min.js"></script>
+      <script src="../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
       
     
   </body>
