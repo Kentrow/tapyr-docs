@@ -3308,6 +3308,7 @@
 </tr>
 </tbody>
 </table>
+<p><a href="https://github.com/Kentrow/tapyr/tree/main/compatibility"><code>compatibility/</code></a> lists the names of the configuration, the commands, the status API, the self-metrics, the Helm chart and the packages checked against a real platform. The CI fails when one of them disappears or changes type.</p>
 <p>In return, a script that reads JSON should ignore the fields it does not know, and accept a new value in a list.</p>
 <h2 id="collected-metrics">Collected metrics<a class="headerlink" href="#collected-metrics" title="Permanent link">&para;</a></h2>
 <p>The packages checked against a real platform are guaranteed too, with one reservation: when the vendor changes its API, a minor version of Tapyr may follow. This covers the names, types, units and labels of their metrics, and the names of their templates, params and secrets.</p>
