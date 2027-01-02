@@ -3251,7 +3251,7 @@
 <li>Date: 2026-12-27</li>
 </ul>
 <h2 id="context">Context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h2>
-<p>The <a href="https://github.com/Kentrow/tapyr/blob/v0.10.2/docs/roadmap.md">roadmap</a> freezes the configuration format at v1.0, after a review that turns <code>tapyr/v1alpha1</code> into <code>tapyr/v1beta1</code>. What the review leaves in place stays for the whole 1.x series, so it is the last cheap moment to break something. The missing engine features are optional fields (<a href="../0017-request-cost/">ADR 0017</a>, <a href="../0018-engine-gaps/">ADR 0018</a>) and can come later; this ADR is about what cannot.</p>
+<p>The <a href="https://github.com/Kentrow/tapyr/blob/v0.10.3/docs/roadmap.md">roadmap</a> freezes the configuration format at v1.0, after a review that turns <code>tapyr/v1alpha1</code> into <code>tapyr/v1beta1</code>. What the review leaves in place stays for the whole 1.x series, so it is the last cheap moment to break something. The missing engine features are optional fields (<a href="../0017-request-cost/">ADR 0017</a>, <a href="../0018-engine-gaps/">ADR 0018</a>) and can come later; this ADR is about what cannot.</p>
 <p>The review went through every kind, the ten built-in packages and the examples. It found three sorts of problems:</p>
 <ul>
 <li><strong>The same thing written in several ways.</strong> <code>type: remote_write</code> opens a block named <code>remoteWrite</code>; <code>kind</code> is the kind of a document, of a limit and of the source of a limit; a part of a quota is <code>share: 0.7</code> in the account and <code>retryReserve: 10%</code> in the settings; the page size parameter has three names.</li>
