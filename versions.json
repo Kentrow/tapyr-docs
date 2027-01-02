@@ -48,7 +48,8 @@
     "properties": {
       "source": "v0.8.1",
       "has_release": true,
-      "engine": "fc3cfb8236fff3d713d50c854bffe30da86a8725"
+      "engine": "fc3cfb8236fff3d713d50c854bffe30da86a8725",
+      "hidden": true
     }
   },
   {
