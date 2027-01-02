@@ -10,11 +10,21 @@
     }
   },
   {
-    "version": "0.10",
-    "title": "0.10",
+    "version": "0.11",
+    "title": "0.11",
     "aliases": [
       "latest"
     ],
+    "properties": {
+      "source": "v0.11.0",
+      "has_release": true,
+      "engine": "fc3cfb8236fff3d713d50c854bffe30da86a8725"
+    }
+  },
+  {
+    "version": "0.10",
+    "title": "0.10",
+    "aliases": [],
     "properties": {
       "source": "v0.10.2",
       "has_release": true,
